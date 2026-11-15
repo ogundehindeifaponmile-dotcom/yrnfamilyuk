@@ -107,7 +107,7 @@
         .currency-selector {
             display: flex; align-items: center; gap: 8px; background: var(--bg);
             border: 1px solid var(--border); padding: 6px 12px; cursor: pointer; transition: all 0.2s;
-            margin-right: 10px; /* Added spacing */
+            margin-right: 10px;
         }
         .currency-selector:hover { border-color: var(--text); }
         .curr-opt { font-family: 'Press Start 2P', cursive; font-size: 8px; color: var(--text-secondary); transition: all 0.3s ease; }
@@ -805,7 +805,7 @@
             'grey': '#808080', 'navy': '#000080', 'olive': '#808000', 'maroon': '#800000'
         };
 
-        // UPDATED PRODUCT LIST WITH NEW DROPS
+        // FULL PRODUCT LIST INCLUDING NEW DROPS AND LEGACY ITEMS
         const products = [
             // NEW DROPS: TRACKSUIT (2 Colors)
             { 
@@ -893,8 +893,25 @@
             // LEGACY ITEMS
             { name: "AURA EDITION STRAP", price: 22, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789960334/84D745C2-9878-43B5-8D30-E37F554FB7D1_ztupxu.jpg", category: "belts", soldOut: false, availableSizes: ['90cm', '100cm', '110cm'], hasSimpleColors: true },
             { name: "SWAGUU LIMITED LONG SLEEVE SHIRT [WHITE]", price: 27.8, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789966780/60BA0A7D-B2EA-4264-83C3-756440A6B3B0_ni2g3v.png", category: "shirts", soldOut: false, availableSizes: ['S', 'M', 'L', 'XL'] },
+            { name: "SWAGUU LADIES MINI-GOWN W-MAROONED", price: 17.5, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789966932/DB9F7881-2869-47DE-A842-4F4F97216DB9_dgdwv6.png", category: "shirts", soldOut: false, availableSizes: ['XS', 'S', 'M', 'L'] },
             { name: "BLACK SWAGUU CRABBED TEE", price: 18, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789966784/FA8DC86D-AB25-45D3-BD3B-9E3879BB8374_abuuna.png", category: "shirts", soldOut: false, availableSizes: ['S', 'M', 'L', 'XL', 'XXL'] },
-            { name: "YAMI'S TEE WHITE", price: 17.5, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789922848/1A73173E-6D6C-460D-8772-F23B840FF56C_zpl8ie.jpg", category: "shirts", soldOut: false, availableSizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'] }
+            { name: "[Y2K] SGFMCLAGOS TEE", price: 17.9, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789967864/7EC9DAD3-88D0-43FE-805D-AAED29B53B8A_ojtmtd.png", category: "shirts", soldOut: false, availableSizes: ['M', 'L', 'XL'] },
+            { name: "YAMI'S TEE WHITE", price: 17.5, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789922848/1A73173E-6D6C-460D-8772-F23B840FF56C_zpl8ie.jpg", category: "shirts", soldOut: false, availableSizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'] },
+            { name: "yrnSWAGGERNOMETRY SHIRT LONG SLEEVE EDITION [PINK]", price: 25, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1790119519/703EA826-886E-4CAE-995E-50028CED3F3D_kmu2ou.png", category: "shirts", soldOut: false, availableSizes: ['M', 'L', 'XL', 'XXL'] },
+            { name: "SWAGUU C-TIPPED SHIRT [WHITE-MAROON]", price: 18.9, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1790037208/90745189-EB23-4E40-92C0-85F6F4BC2CF7_trrvuj.png", category: "shirts", soldOut: false, availableSizes: ['M', 'L', 'XL', 'XXL'] },
+            { name: "SWAGUU C-TIPPED LADIES MINI GOWN [WHITE-PCAMOE]", price: 17.5, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789869339/D03AACE8-0021-4974-A008-73AB464BE46B_oav5gy.png", category: "shirts", soldOut: false, availableSizes: ['XS', 'S', 'M'] },
+            { name: "SWAGUU LIMITED LONG SLEEVE SHIRT [OTHER COLOURS]", price: 26.5, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1790119580/5BDE3EC0-34CB-4398-ADD3-BAB204EF9DFA_hem5aq.png", category: "shirts", soldOut: false, availableSizes: ['S', 'M', 'L', 'XL'] },
+            { name: "XAINTS INVERSED NECKED POLO [GREEN]", price: 27.5, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789869344/3B04BC78-0154-487B-B9F1-F9D36DCE39E6_jkb0td.png", category: "shirts", soldOut: false, availableSizes: ['M', 'L', 'XL', 'XXL'] },
+            { name: "S-PARADISE DOUBLE-COLOURED POLO [GREEN]", price: 26, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1790108219/6F9BED7F-5DC1-472B-8680-0BDC16FCDC0D_kgcvwt.png", category: "shirts", soldOut: false, availableSizes: ['S', 'M', 'L'] },
+            { name: "Y2K STACKARD SIMPLE POLO [BLACK]", price: 22, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789966508/B894B5BF-4402-4F85-8821-0A55D9507786_rjjon4.png", category: "shirts", soldOut: false, availableSizes: ['XS', 'S', 'M', 'L', 'XL'] },
+            { name: "Y2K STACKARD SIMPLE LADIES MINI GOWN [BLACK]", price: 16.85, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789965930/E71F3935-89F8-490D-A9F7-7FF8AF44C69D_vsfysv.png", category: "shirts", soldOut: false, availableSizes: ['XS', 'S', 'M'] },
+            { name: "AUFTRIFTT BASIC TEE", price: 11, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789966766/9C77A483-FD77-4524-8F74-44195CAB475C_trtifn.png", category: "shirts", soldOut: false, availableSizes: ['S', 'M', 'L', 'XL', 'XXL'] },
+            { name: "NAIJA SWAG TEE", price: 17.5, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789965947/6F85F29D-F693-4F8B-8031-23AB0710153E_azrtmx.png", category: "shirts", soldOut: false, availableSizes: ['M', 'L', 'XL'] },
+            { name: "yrnFAMILY-S.L.A SLIMMED BASIC LONG-SLEEVED [BLACK]", price: 10.45, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789966936/132DC97E-8B99-42F4-8F5A-30143659A503_axqrzq.png", category: "shirts", soldOut: false, availableSizes: ['S', 'M', 'L'] },
+            { name: "yrnFAMILY-S.L.A SLIMMED BASIC LONG-SLEEVED [WHITE]", price: 10.45, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789966931/7B2885B3-50E7-4F2E-B824-0C0C57DC7387_utk6ri.png", category: "shirts", soldOut: false, availableSizes: ['S', 'M', 'L'] },
+            { name: "SLEEVELESS SWAGGERLISA EDITIONED SHIRT", price: 15, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1790119489/306F8D3C-C28B-4FBF-9ED4-4B6D24213191_eox2jy.png", category: "shirts", soldOut: false, availableSizes: ['M', 'L', 'XL'] },
+            { name: "BRUSHED QUADRACOLOURED POLO (yF EDITIONED)", price: 29.5, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789966455/0402C044-882A-4B6A-96EC-70DB944C2FEF_jjv6en.png", category: "shirts", soldOut: false, availableSizes: ['M', 'L', 'XL', 'XXL'] },
+            { name: "AUTRIFTT TEE CAMOED EDITION", price: 19, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789965941/A4FFBA27-9015-4662-AA85-F4E4467018DF_l04nk1.png", category: "shirts", soldOut: false, availableSizes: ['M', 'L', 'XL'] }
         ];
 
         function renderProducts(filterType) {
