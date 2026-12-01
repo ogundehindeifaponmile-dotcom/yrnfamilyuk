@@ -188,31 +188,30 @@
             width: 100%; 
             aspect-ratio: 1; 
             background: var(--card-bg); 
-            overflow: hidden; 
+            overflow: hidden; /* This creates the window effect */
             transition: background var(--transition-speed) ease; 
             border-radius: 4px; 
         }
         
-        /* Logic for sliding images */
-        .product-img-wrap img { 
-            width: 100%; 
-            height: 100%; 
-            object-fit: cover; 
-            transition: opacity 0.5s ease, transform 0.5s ease; 
-            position: absolute;
-            top: 0;
-            left: 0;
+        /* The track that holds both images side-by-side */
+        .img-track {
+            display: flex;
+            width: 200%; /* Double width for two images */
+            height: 100%;
+            transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
         }
         
-        /* Primary image sits on top by default */
-        .img-primary { z-index: 2; opacity: 1; }
+        .img-track img {
+            width: 50%; /* Each image takes half the track (full card width) */
+            height: 100%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
         
-        /* Secondary image sits behind */
-        .img-secondary { z-index: 1; opacity: 0; }
-        
-        /* On hover, primary fades out revealing secondary */
-        .product-card:hover .img-primary { opacity: 0; }
-        .product-card:hover .img-secondary { opacity: 1; transform: scale(1.05); }
+        /* On hover, slide the track to the left by 50% */
+        .product-card:hover .img-track {
+            transform: translateX(-50%);
+        }
 
         .sold-out-badge { position: absolute; top: 12px; left: 12px; background: var(--text); color: var(--bg); font-weight: 400; letter-spacing: 1px; text-transform: uppercase; padding: 6px 12px; z-index: 3; transition: background var(--transition-speed) ease, color var(--transition-speed) ease; font-size: 8px; }
         .quick-add { position: absolute; bottom: 0; left: 0; right: 0; background: var(--text); color: var(--bg); text-align: center; padding: 14px; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; transform: translateY(100%); transition: transform 0.3s ease, background var(--transition-speed) ease, color var(--transition-speed) ease; z-index: 4; border: none; cursor: pointer; width: 100%; font-family: inherit; font-size: 9px; }
@@ -842,7 +841,7 @@
             // NEW DROPS: TRACKSUIT (2 Colors) - Added secondImg for sliding
             { 
                 name: "VELOCITY TRACKSUIT", 
-                price: 85, 
+                price: 23, 
                 img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1790036460/85298093-73C5-4DCA-A9E1-8964E042C8C4_xcmhm5.png", 
                 secondImg: "https://res.cloudinary.com/dzosy1sic/image/upload/v1790036506/7B51F1B3-0199-4B68-9E24-E00A818C1CFB_v6vuwr.png",
                 category: "tracksuits", 
@@ -856,8 +855,8 @@
             // NEW DROPS: UNDERWEARS - Added secondImg
             { 
                 name: "BOXERS FROM THE HOUSE (CHECKERED-BAND)", 
-                price: 32, 
-                img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789966780/60BA0A7D-B2EA-4264-83C3-756440A6B3B0_ni2g3v.png", 
+                price: 10, 
+                img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1795669733/566019C7-8341-4430-B76E-B35AD623EB86_ry9ghb.png", 
                 secondImg: "https://res.cloudinary.com/dzosy1sic/image/upload/v1795669733/A9352A49-3C7A-475F-8012-BB76EA5C99C7_vea7dt.png",
                 category: "bottoms", 
                 soldOut: false, 
@@ -874,9 +873,9 @@
             // NEW DROPS: BUTTON UP SHIRT - Added secondImg (using same img as placeholder since no specific 2nd provided, but structure allows it)
             { 
                 name: "CITYBOIZ OVERSHIRT", 
-                price: 45, 
+                price: 15, 
                 img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1795371642/EB28F13B-9DED-4E47-BFF0-E0E7338D4870_kipbky.png", 
-                secondImg: "https://res.cloudinary.com/dzosy1sic/image/upload/v1795371642/EB28F13B-9DED-4E47-BFF0-E0E7338D4870_kipbky.png", 
+                secondImg: "https://res.cloudinary.com/dzosy1sic/image/upload/v1795371643/33E415B8-97CD-4D45-A9D7-1E6D6C5DE967_qysmw5.png", 
                 category: "shirts", 
                 soldOut: false, 
                 availableSizes: ['M', 'L', 'XL']
@@ -884,9 +883,9 @@
             // NEW DROPS: BANDOS - Added secondImg
             { 
                 name: "BANDOS", 
-                price: 55, 
-                img: "https://images.unsplash.com/photo-1517438476312-10d79c077509?w=600&q=80", 
-                secondImg: "https://images.unsplash.com/photo-1523398002811-999ca8dec234?w=600&q=80",
+                price: 3, 
+                img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1796164768/C69D63E2-8E06-48D6-99B7-43DD3E9DB1F2_cssvus.png", 
+                secondImg: "https://res.cloudinary.com/dzosy1sic/image/upload/v1796164767/55706EF4-64E5-437B-A0C6-4E4810BF83E8_robzzi.png",
                 category: "accessories", 
                 soldOut: false, 
                 availableSizes: ['22x22cm']
@@ -894,9 +893,9 @@
             // NEW DROPS: JORT - Added secondImg
             { 
                 name: "WASHED-DENIM JORT", 
-                price: 40, 
+                price: 16, 
                 img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1795667374/B8C00CD4-ACED-4C8A-9A65-A886D3A71D65_wdgpph.png", 
-                secondImg: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789965941/A4FFBA27-9015-4662-AA85-F4E4467018DF_l04nk1.png",
+                secondImg: "https://res.cloudinary.com/dzosy1sic/image/upload/v1795667374/6B75F703-4EE6-4724-A387-43371C8C251D_xgmdlm.png",
                 category: "bottoms", 
                 soldOut: false, 
                 availableSizes: ['S', 'M', 'L', 'XL']
@@ -904,8 +903,8 @@
             // NEW DROPS: CAPS (Static - No secondImg)
             { 
                 name: "CANC BASEBALL JORT", 
-                price: 28, 
-                img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789965941/A4FFBA27-9015-4662-AA85-F4E4467018DF_l04nk1.png", 
+                price: 15, 
+                img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1796168368/5834BF16-6634-4CF0-99D8-BA0FEEA73E1A_eexdhh.png", 
                 category: "bottoms", 
                 soldOut: false, 
                 availableSizes: ['One Size']
@@ -960,16 +959,18 @@
                 const originalIndex = products.indexOf(p);
                 
                 // LOGIC FOR SLIDING IMAGES
-                // If product has a secondImg defined, render both images stacked
+                // If product has a secondImg defined, render both images side-by-side in a track
                 let imgHtml = '';
                 if (p.secondImg) {
                     imgHtml = `
-                        <img src="${p.img}" alt="${p.name}" class="img-primary">
-                        <img src="${p.secondImg}" alt="${p.name} Alt" class="img-secondary">
+                        <div class="img-track">
+                            <img src="${p.img}" alt="${p.name}">
+                            <img src="${p.secondImg}" alt="${p.name} Alt">
+                        </div>
                     `;
                 } else {
                     // Standard single image
-                    imgHtml = `<img src="${p.img}" alt="${p.name}" style="position:static;opacity:1;">`;
+                    imgHtml = `<img src="${p.img}" alt="${p.name}" style="position:static;opacity:1;width:100%;height:100%;object-fit:cover;">`;
                 }
 
                 return `
@@ -1410,9 +1411,30 @@
         document.getElementById('heroSlider').addEventListener('mouseenter', () => clearInterval(slideInterval));
         document.getElementById('heroSlider').addEventListener('mouseleave', () => startAutoSlide());
 
+        // ===== AUTO SLIDE FOR PRODUCT CARDS =====
+        function startProductAutoSlide() {
+            setInterval(() => {
+                const tracks = document.querySelectorAll('.img-track');
+                tracks.forEach(track => {
+                    // Check if currently at start (0%) or end (-50%)
+                    const currentTransform = getComputedStyle(track).transform;
+                    // matrix(1, 0, 0, 1, 0, 0) means 0%
+                    // matrix(1, 0, 0, 1, -xxx, 0) means moved
+                    
+                    // Simple logic: Toggle between 0 and -50%
+                    if (track.style.transform === 'translateX(-50%)') {
+                        track.style.transform = 'translateX(0)';
+                    } else {
+                        track.style.transform = 'translateX(-50%)';
+                    }
+                });
+            }, 3000); // Change every 3 seconds
+        }
+
         // Initialize
         initSlider();
         initializeCurrency();
+        startProductAutoSlide(); // Start the product slider
     </script>
 </body>
 </html>
