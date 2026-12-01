@@ -181,8 +181,39 @@
 
         .product-card { position: relative; cursor: pointer; transition: transform 0.3s ease; }
         .product-card:hover { transform: translateY(-5px); }
-        .product-img-wrap { position: relative; width: 100%; aspect-ratio: 1; background: var(--card-bg); overflow: hidden; transition: background var(--transition-speed) ease; border-radius: 4px; }
-        .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.3s ease; }
+        
+        /* UPDATED IMAGE WRAP FOR SLIDING */
+        .product-img-wrap { 
+            position: relative; 
+            width: 100%; 
+            aspect-ratio: 1; 
+            background: var(--card-bg); 
+            overflow: hidden; 
+            transition: background var(--transition-speed) ease; 
+            border-radius: 4px; 
+        }
+        
+        /* Logic for sliding images */
+        .product-img-wrap img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            transition: opacity 0.5s ease, transform 0.5s ease; 
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        
+        /* Primary image sits on top by default */
+        .img-primary { z-index: 2; opacity: 1; }
+        
+        /* Secondary image sits behind */
+        .img-secondary { z-index: 1; opacity: 0; }
+        
+        /* On hover, primary fades out revealing secondary */
+        .product-card:hover .img-primary { opacity: 0; }
+        .product-card:hover .img-secondary { opacity: 1; transform: scale(1.05); }
+
         .sold-out-badge { position: absolute; top: 12px; left: 12px; background: var(--text); color: var(--bg); font-weight: 400; letter-spacing: 1px; text-transform: uppercase; padding: 6px 12px; z-index: 3; transition: background var(--transition-speed) ease, color var(--transition-speed) ease; font-size: 8px; }
         .quick-add { position: absolute; bottom: 0; left: 0; right: 0; background: var(--text); color: var(--bg); text-align: center; padding: 14px; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; transform: translateY(100%); transition: transform 0.3s ease, background var(--transition-speed) ease, color var(--transition-speed) ease; z-index: 4; border: none; cursor: pointer; width: 100%; font-family: inherit; font-size: 9px; }
         .product-card:hover .quick-add { transform: translateY(0); }
@@ -808,11 +839,12 @@
 
         // FULL PRODUCT LIST INCLUDING NEW DROPS AND LEGACY ITEMS
         const products = [
-            // NEW DROPS: TRACKSUIT (2 Colors)
+            // NEW DROPS: TRACKSUIT (2 Colors) - Added secondImg for sliding
             { 
                 name: "VELOCITY TRACKSUIT", 
                 price: 85, 
                 img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1790036460/85298093-73C5-4DCA-A9E1-8964E042C8C4_xcmhm5.png", 
+                secondImg: "https://res.cloudinary.com/dzosy1sic/image/upload/v1790036506/7B51F1B3-0199-4B68-9E24-E00A818C1CFB_v6vuwr.png",
                 category: "tracksuits", 
                 soldOut: false, 
                 availableSizes: ['M', 'L', 'XL'],
@@ -821,11 +853,12 @@
                     { color: 'white', img: 'https://res.cloudinary.com/dzosy1sic/image/upload/v1790036506/7B51F1B3-0199-4B68-9E24-E00A818C1CFB_v6vuwr.png' }
                 ]
             },
-            // NEW DROPS: UNDERWEARS (6-COLOURS)
+            // NEW DROPS: UNDERWEARS - Added secondImg
             { 
                 name: "BOXERS FROM THE HOUSE (CHECKERED-BAND)", 
                 price: 32, 
                 img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789966780/60BA0A7D-B2EA-4264-83C3-756440A6B3B0_ni2g3v.png", 
+                secondImg: "https://res.cloudinary.com/dzosy1sic/image/upload/v1795669733/A9352A49-3C7A-475F-8012-BB76EA5C99C7_vea7dt.png",
                 category: "bottoms", 
                 soldOut: false, 
                 availableSizes: ['S', 'M', 'L', 'XL', 'XXL'],
@@ -838,34 +871,37 @@
                     { color: 'army', img: 'https://res.cloudinary.com/dzosy1sic/image/upload/v1795669732/074E3623-58E5-4054-BCB8-12E6FFF40574_uxsoxq.png' }
                 ]
             },
-            // NEW DROPS: BUTTON UP SHIRT
+            // NEW DROPS: BUTTON UP SHIRT - Added secondImg (using same img as placeholder since no specific 2nd provided, but structure allows it)
             { 
                 name: "CITYBOIZ OVERSHIRT", 
                 price: 45, 
                 img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1795371642/EB28F13B-9DED-4E47-BFF0-E0E7338D4870_kipbky.png", 
+                secondImg: "https://res.cloudinary.com/dzosy1sic/image/upload/v1795371642/EB28F13B-9DED-4E47-BFF0-E0E7338D4870_kipbky.png", 
                 category: "shirts", 
                 soldOut: false, 
                 availableSizes: ['M', 'L', 'XL']
             },
-            // NEW DROPS: BANDOS
+            // NEW DROPS: BANDOS - Added secondImg
             { 
                 name: "BANDOS", 
                 price: 55, 
                 img: "https://images.unsplash.com/photo-1517438476312-10d79c077509?w=600&q=80", 
+                secondImg: "https://images.unsplash.com/photo-1523398002811-999ca8dec234?w=600&q=80",
                 category: "accessories", 
                 soldOut: false, 
                 availableSizes: ['22x22cm']
             },
-            // NEW DROPS: JORT
+            // NEW DROPS: JORT - Added secondImg
             { 
                 name: "WASHED-DENIM JORT", 
                 price: 40, 
                 img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1795667374/B8C00CD4-ACED-4C8A-9A65-A886D3A71D65_wdgpph.png", 
+                secondImg: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789965941/A4FFBA27-9015-4662-AA85-F4E4467018DF_l04nk1.png",
                 category: "bottoms", 
                 soldOut: false, 
                 availableSizes: ['S', 'M', 'L', 'XL']
             },
-            // NEW DROPS: CAPS (3 Types)
+            // NEW DROPS: CAPS (Static - No secondImg)
             { 
                 name: "CANC BASEBALL JORT", 
                 price: 28, 
@@ -875,7 +911,7 @@
                 availableSizes: ['One Size']
             },
             
-            // LEGACY ITEMS
+            // LEGACY ITEMS (Static)
             { name: "AURA EDITION STRAP", price: 22, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789960334/84D745C2-9878-43B5-8D30-E37F554FB7D1_ztupxu.jpg", category: "belts", soldOut: false, availableSizes: ['90cm', '100cm', '110cm'], hasSimpleColors: true },
             { name: "SWAGUU LADIES MINI-GOWN W-MAROONED", price: 17.5, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789966932/DB9F7881-2869-47DE-A842-4F4F97216DB9_dgdwv6.png", category: "shirts", soldOut: false, availableSizes: ['XS', 'S', 'M', 'L'] },
             { name: "BLACK SWAGUU CRABBED TEE", price: 18, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789966784/FA8DC86D-AB25-45D3-BD3B-9E3879BB8374_abuuna.png", category: "shirts", soldOut: false, availableSizes: ['S', 'M', 'L', 'XL', 'XXL'] },
@@ -922,12 +958,26 @@
                 const hasColors = p.colorVariants || p.hasSimpleColors;
                 // Find original index for click handler
                 const originalIndex = products.indexOf(p);
+                
+                // LOGIC FOR SLIDING IMAGES
+                // If product has a secondImg defined, render both images stacked
+                let imgHtml = '';
+                if (p.secondImg) {
+                    imgHtml = `
+                        <img src="${p.img}" alt="${p.name}" class="img-primary">
+                        <img src="${p.secondImg}" alt="${p.name} Alt" class="img-secondary">
+                    `;
+                } else {
+                    // Standard single image
+                    imgHtml = `<img src="${p.img}" alt="${p.name}" style="position:static;opacity:1;">`;
+                }
+
                 return `
                     <div class="product-card" onclick="openQuickView(${originalIndex})">
                         <div class="product-img-wrap">
                             ${p.soldOut ? '<span class="sold-out-badge">Sold Out</span>' : ''}
                             ${p.preOrder ? '<span class="sold-out-badge" style="background:#3b82f6;color:#fff;">PRE-ORDER</span>' : ''}
-                            <img src="${p.img}" alt="${p.name}" style="position:static;opacity:1;">
+                            ${imgHtml}
                             <button class="quick-add" onclick="event.stopPropagation(); openQuickView(${originalIndex})">${hasColors ? 'Select Color' : 'Quick View'}</button>
                         </div>
                         <div class="product-info">
