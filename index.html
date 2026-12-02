@@ -3,13 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>yrnFAMILY — Rules The World</title>
+    <title>yrnFAMILY — BLACK FRIDAY</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
+            /* BLACK FRIDAY THEME DEFAULTS */
+            --bg: #050505;
+            --text: #ffffff;
+            --text-secondary: #aaaaaa;
+            --border: #333333;
+            --sold-out: #666666;
+            --hover: #1a1a1a;
+            --card-bg: #111111;
+            --announcement-bg: #ff0000; /* Red for BF */
+            --announcement-text: #ffffff;
+            --hero-overlay: rgba(0,0,0,0.85);
+            --modal-bg: rgba(0,0,0,0.9);
+            --transition-speed: 0.4s;
+            --bf-red: #ff0000;
+            --bf-gold: #ffd700;
+        }
+
+        [data-theme="light"] {
             --bg: #ffffff;
             --text: #000000;
             --text-secondary: #666666;
@@ -21,21 +39,6 @@
             --announcement-text: #ffffff;
             --hero-overlay: rgba(0,0,0,0.7);
             --modal-bg: rgba(0,0,0,0.6);
-            --transition-speed: 0.4s;
-        }
-
-        [data-theme="dark"] {
-            --bg: #0a0a0a;
-            --text: #ffd700;
-            --text-secondary: #c9a227;
-            --border: #333333;
-            --sold-out: #666666;
-            --hover: #1a1a1a;
-            --card-bg: #111111;
-            --announcement-bg: #ffd700;
-            --announcement-text: #000000;
-            --hero-overlay: rgba(0,0,0,0.85);
-            --modal-bg: rgba(0,0,0,0.85);
         }
 
         body {
@@ -58,12 +61,12 @@
         /* Luxury Toggle */
         .luxury-toggle {
             position: fixed; top: 20px; right: 20px; z-index: 1002;
-            width: 56px; height: 28px; background: #1a1a1a; border: 1px solid #333;
+            width: 56px; height: 28px; background: #333; border: 1px solid #555;
             border-radius: 14px; cursor: pointer; padding: 0; overflow: hidden;
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        .luxury-toggle:hover { border-color: #ffd700; box-shadow: 0 0 15px rgba(255, 215, 0, 0.2); }
-        .luxury-toggle.active { background: #ffd700; border-color: #ffd700; }
+        .luxury-toggle:hover { border-color: var(--bf-gold); box-shadow: 0 0 15px rgba(255, 215, 0, 0.2); }
+        .luxury-toggle.active { background: var(--bf-gold); border-color: var(--bf-gold); }
         .luxury-toggle-knob {
             position: absolute; top: 2px; left: 2px; width: 22px; height: 22px;
             background: linear-gradient(145deg, #f5f5f5, #e0e0e0); border-radius: 50%;
@@ -71,7 +74,7 @@
             display: flex; align-items: center; justify-content: center;
         }
         .luxury-toggle.active .luxury-toggle-knob { transform: translateX(28px); background: linear-gradient(145deg, #0a0a0a, #1a1a1a); }
-        .luxury-toggle-knob::before { content: ''; width: 10px; height: 10px; background: #ffd700; border-radius: 50%; opacity: 0; transition: opacity 0.3s ease; }
+        .luxury-toggle-knob::before { content: ''; width: 10px; height: 10px; background: var(--bf-red); border-radius: 50%; opacity: 0; transition: opacity 0.3s ease; }
         .luxury-toggle.active .luxury-toggle-knob::before { opacity: 1; }
         .luxury-toggle-label {
             position: absolute; top: 50%; transform: translateY(-50%); font-size: 7px;
@@ -92,11 +95,11 @@
 
         /* Header */
         header {
-            position: fixed; top: 0; left: 0; right: 0; background: rgba(255,255,255,0.95);
+            position: fixed; top: 0; left: 0; right: 0; background: rgba(5,5,5,0.95);
             backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); z-index: 1000;
             border-bottom: 1px solid var(--border); transition: background var(--transition-speed) ease, border-color var(--transition-speed) ease;
         }
-        [data-theme="dark"] header { background: rgba(10,10,10,0.95); border-bottom: 1px solid rgba(255,215,0,0.15); }
+        [data-theme="light"] header { background: rgba(255,255,255,0.95); border-bottom: 1px solid #e5e5e5; }
         .header-top { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; max-width: 1400px; margin: 0 auto; }
         .logo { text-decoration: none; color: var(--text); transition: color var(--transition-speed) ease; }
         .logo span { font-size: 10px; opacity: 0.7; }
@@ -143,6 +146,7 @@
             position: relative; z-index: 1001; background: var(--announcement-bg); color: var(--announcement-text);
             text-align: center; padding: 12px 16px; font-size: 9px; letter-spacing: 1px; text-transform: uppercase;
             transition: background var(--transition-speed) ease, color var(--transition-speed) ease;
+            font-weight: bold;
         }
 
         /* Hero */
@@ -154,11 +158,11 @@
         .hero-overlay { position: absolute; bottom: 0; left: 0; right: 0; padding: 120px 40px 80px; background: linear-gradient(transparent 0%, var(--hero-overlay) 60%); transition: background var(--transition-speed) ease; display: flex; flex-direction: column; justify-content: flex-end; min-height: 100%; }
         .hero-overlay h1 { color: #fff; text-shadow: 0 2px 20px rgba(0,0,0,0.8); font-size: 24px; line-height: 1.4; }
         .hero-overlay p { color: rgba(255,255,255,0.9); margin-top: 16px; max-width: 600px; text-shadow: 0 1px 10px rgba(0,0,0,0.8); font-size: 10px; }
-        .hero-btn { display: inline-block; margin-top: 24px; padding: 16px 32px; background: #fff; color: #000; text-decoration: none; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; border: none; cursor: pointer; transition: opacity 0.2s; font-size: 10px; }
+        .hero-btn { display: inline-block; margin-top: 24px; padding: 16px 32px; background: var(--bf-red); color: #fff; text-decoration: none; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; border: none; cursor: pointer; transition: opacity 0.2s; font-size: 10px; }
         .hero-btn:hover { opacity: 0.9; }
         .hero-dots { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; z-index: 10; }
         .hero-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.4); border: none; cursor: pointer; transition: background 0.3s ease; }
-        .hero-dot.active { background: #fff; }
+        .hero-dot.active { background: var(--bf-red); }
 
         @media (max-width: 768px) {
             .hero-overlay h1 { font-size: 18px; }
@@ -214,11 +218,24 @@
         }
 
         .sold-out-badge { position: absolute; top: 12px; left: 12px; background: var(--text); color: var(--bg); font-weight: 400; letter-spacing: 1px; text-transform: uppercase; padding: 6px 12px; z-index: 3; transition: background var(--transition-speed) ease, color var(--transition-speed) ease; font-size: 8px; }
+        
+        /* BLACK FRIDAY BADGE */
+        .bf-badge {
+            position: absolute; top: 12px; right: 12px; background: var(--bf-red); color: #fff;
+            font-weight: 400; letter-spacing: 1px; text-transform: uppercase; padding: 6px 12px;
+            z-index: 3; font-size: 8px; border-radius: 2px;
+        }
+
         .quick-add { position: absolute; bottom: 0; left: 0; right: 0; background: var(--text); color: var(--bg); text-align: center; padding: 14px; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; transform: translateY(100%); transition: transform 0.3s ease, background var(--transition-speed) ease, color var(--transition-speed) ease; z-index: 4; border: none; cursor: pointer; width: 100%; font-family: inherit; font-size: 9px; }
         .product-card:hover .quick-add { transform: translateY(0); }
         .product-info { padding: 14px 0 8px; }
         .product-name { text-transform: uppercase; margin-bottom: 6px; color: var(--text); transition: color var(--transition-speed) ease; }
-        .product-price { font-weight: 400; color: var(--text); transition: color var(--transition-speed) ease; font-size: 10px; }
+        
+        /* PRICING STYLES */
+        .price-container { display: flex; align-items: center; gap: 8px; }
+        .original-price { text-decoration: line-through; color: var(--text-secondary); font-size: 9px; }
+        .bf-price { color: var(--bf-red); font-weight: bold; }
+        .standard-price { color: var(--text); }
 
         /* Membership Section */
         .clan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 40px; }
@@ -227,11 +244,11 @@
             background: var(--card-bg); border: 1px solid var(--border); padding: 30px;
             text-align: center; transition: all 0.3s ease; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; height: 100%;
         }
-        .clan-card:hover { border-color: var(--text); transform: translateY(-5px); }
+        .clan-card:hover { border-color: var(--bf-red); transform: translateY(-5px); }
         .clan-card h3 { font-size: 14px; margin-bottom: 12px; color: var(--text); }
         .clan-card p { font-size: 9px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 20px; flex-grow: 1; }
         .clan-btn {
-            display: inline-block; padding: 10px 20px; background: var(--text); color: var(--bg);
+            display: inline-block; padding: 10px 20px; background: var(--bf-red); color: #fff;
             text-decoration: none; font-size: 9px; font-weight: bold; letter-spacing: 1px; border: none; cursor: pointer;
         }
 
@@ -244,16 +261,16 @@
         .blog-date { font-size: 8px; color: var(--text-secondary); margin-bottom: 8px; display: block; }
         .blog-title { font-size: 12px; margin-bottom: 12px; color: var(--text); line-height: 1.4; }
         .blog-excerpt { font-size: 9px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px; flex-grow: 1; }
-        .read-more { font-size: 9px; color: var(--text); text-decoration: underline; cursor: pointer; margin-top: auto; }
+        .read-more { font-size: 9px; color: var(--bf-red); text-decoration: underline; cursor: pointer; margin-top: auto; }
 
         /* Newsletter */
-        .newsletter { background: var(--text); color: var(--bg); padding: 80px 24px; text-align: center; transition: background var(--transition-speed) ease, color var(--transition-speed) ease; }
+        .newsletter { background: var(--bf-red); color: #fff; padding: 80px 24px; text-align: center; transition: background var(--transition-speed) ease, color var(--transition-speed) ease; }
         .newsletter h2 { font-size: 18px; margin-bottom: 12px; }
-        .newsletter p { font-size: 10px; color: rgba(255,255,255,0.7); margin-bottom: 32px; }
-        [data-theme="dark"] .newsletter p { color: #c9a227; }
+        .newsletter p { font-size: 10px; color: rgba(255,255,255,0.9); margin-bottom: 32px; }
+        [data-theme="light"] .newsletter p { color: #fff; }
         .newsletter-form { display: flex; max-width: 500px; margin: 0 auto; gap: 0; }
-        .newsletter-form input { flex: 1; padding: 16px 20px; border: none; font-family: inherit; outline: none; background: var(--bg); color: var(--text); font-size: 9px; }
-        .newsletter-form button { padding: 16px 32px; background: var(--bg); color: var(--text); border: none; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; font-family: inherit; font-size: 9px; }
+        .newsletter-form input { flex: 1; padding: 16px 20px; border: none; font-family: inherit; outline: none; background: #fff; color: #000; font-size: 9px; }
+        .newsletter-form button { padding: 16px 32px; background: #000; color: #fff; border: none; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; font-family: inherit; font-size: 9px; }
 
         /* Footer */
         footer { border-top: 1px solid var(--border); padding: 60px 24px 40px; max-width: 1400px; margin: 0 auto; transition: border-color var(--transition-speed) ease; }
@@ -261,7 +278,7 @@
         @media (max-width: 768px) { .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; } }
         .footer-col h4 { text-transform: uppercase; margin-bottom: 20px; color: var(--text); font-size: 10px; }
         .footer-col a { display: block; color: var(--text-secondary); text-decoration: none; margin-bottom: 12px; transition: color 0.2s; cursor: pointer; font-size: 9px; }
-        .footer-col a:hover { color: var(--text); }
+        .footer-col a:hover { color: var(--bf-red); }
         .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 30px; border-top: 1px solid var(--border); color: var(--text-secondary); font-size: 8px; }
         .payment-icons { display: flex; gap: 10px; }
         .payment-icons svg { width: 38px; height: 24px; opacity: 0.6; }
@@ -280,7 +297,7 @@
         .cart-item-details { flex: 1; }
         .cart-item-name { text-transform: uppercase; margin-bottom: 4px; color: var(--text); font-size: 9px; }
         .cart-item-variant { color: var(--text-secondary); margin-bottom: 8px; font-size: 8px; }
-        .cart-item-price { color: var(--text); font-size: 10px; }
+        .cart-item-price { color: var(--bf-red); font-size: 10px; }
         .cart-item-actions { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
         .qty-btn { width: 28px; height: 28px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; display: flex; align-items: center; justify-content: center; font-family: inherit; font-size: 12px; }
         .qty-btn:hover { background: var(--hover); }
@@ -289,12 +306,12 @@
         .remove-item:hover { color: #ff4444; }
         .cart-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px; text-align: center; }
         .cart-empty p { color: var(--text-secondary); margin-bottom: 24px; font-size: 10px; }
-        .cart-empty a { display: inline-block; padding: 14px 36px; background: var(--text); color: var(--bg); text-decoration: none; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; border: none; font-family: inherit; font-size: 9px; }
+        .cart-empty a { display: inline-block; padding: 14px 36px; background: var(--bf-red); color: #fff; text-decoration: none; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; border: none; font-family: inherit; font-size: 9px; }
         .cart-footer { padding: 24px; border-top: 1px solid var(--border); }
         .cart-total-row { display: flex; justify-content: space-between; margin-bottom: 8px; }
         .cart-total-label { color: var(--text); font-size: 10px; }
         .cart-total-amount { color: var(--text); font-size: 12px; }
-        .checkout-btn { width: 100%; padding: 18px; background: var(--text); color: var(--bg); border: none; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; font-family: inherit; font-size: 10px; margin-top: 16px;}
+        .checkout-btn { width: 100%; padding: 18px; background: var(--bf-red); color: #fff; border: none; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; font-family: inherit; font-size: 10px; margin-top: 16px;}
         .checkout-btn:hover { opacity: 0.85; }
 
         /* Modals */
@@ -306,18 +323,18 @@
         .qv-images img { width: 100%; height: 100%; max-height: 60vh; object-fit: contain; transition: opacity 0.3s ease; }
         .qv-info { padding: 40px; }
         .qv-info h2 { text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; color: var(--text); font-size: 12px; }
-        .qv-price { margin-bottom: 24px; color: var(--text); font-size: 11px; }
+        .qv-price { margin-bottom: 24px; color: var(--bf-red); font-size: 14px; font-weight: bold; }
         .qv-sizes { margin-bottom: 24px; }
         .qv-sizes label { display: block; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; color: var(--text); font-size: 9px; }
         .size-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
         .color-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 8px; }
         .color-btn { text-transform: capitalize; padding: 10px 4px; font-size: 7px; display: flex; align-items: center; justify-content: center; text-align: center; min-height: 40px; border: 1px solid var(--border); background: var(--bg); cursor: pointer; transition: all 0.2s; font-family: inherit; color: var(--text); }
         .color-swatch { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--border); margin-bottom: 4px; transition: all 0.2s; display: inline-block; }
-        .color-btn:hover .color-swatch, .color-btn.active .color-swatch { border-color: var(--text); transform: scale(1.1); box-shadow: 0 0 10px rgba(255, 215, 0, 0.4); }
+        .color-btn:hover .color-swatch, .color-btn.active .color-swatch { border-color: var(--bf-red); transform: scale(1.1); box-shadow: 0 0 10px rgba(255, 0, 0, 0.4); }
         .size-btn { border: 1px solid var(--border); background: var(--bg); cursor: pointer; transition: all 0.2s; font-family: inherit; color: var(--text); font-size: 9px; padding: 14px 8px; }
-        .size-btn:hover:not(:disabled), .size-btn.active, .color-btn:hover, .color-btn.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+        .size-btn:hover:not(:disabled), .size-btn.active, .color-btn:hover, .color-btn.active { background: var(--bf-red); color: #fff; border-color: var(--bf-red); }
         .size-btn:disabled, .color-btn:disabled { opacity: 0.3; cursor: not-allowed; text-decoration: line-through; }
-        .qv-add-btn { width: 100%; padding: 18px; background: var(--text); color: var(--bg); border: none; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; font-family: inherit; font-size: 10px; }
+        .qv-add-btn { width: 100%; padding: 18px; background: var(--bf-red); color: #fff; border: none; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; font-family: inherit; font-size: 10px; }
         .qv-add-btn:hover { opacity: 0.85; }
         .qv-add-btn:disabled { opacity: 0.5; cursor: not-allowed; }
         .qv-close { position: absolute; top: 16px; right: 16px; background: var(--bg); border: 1px solid var(--border); width: 40px; height: 40px; font-size: 20px; cursor: pointer; z-index: 10; display: flex; align-items: center; justify-content: center; color: var(--text); font-family: inherit; }
@@ -333,20 +350,20 @@
         .info-modal .form-group { margin-bottom: 20px; }
         .info-modal label { display: block; text-transform: uppercase; margin-bottom: 8px; color: var(--text); font-size: 9px; }
         .info-modal input, .info-modal select { width: 100%; padding: 14px 16px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: inherit; outline: none; transition: border-color 0.2s; font-size: 9px; }
-        .info-modal input:focus, .info-modal select:focus { border-color: var(--text); }
-        .info-modal .submit-btn { width: 100%; padding: 16px; background: var(--text); color: var(--bg); border: none; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; font-family: inherit; font-size: 9px; }
+        .info-modal input:focus, .info-modal select:focus { border-color: var(--bf-red); }
+        .info-modal .submit-btn { width: 100%; padding: 16px; background: var(--bf-red); color: #fff; border: none; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; font-family: inherit; font-size: 9px; }
         .info-modal .submit-btn:hover { opacity: 0.85; }
         .size-table { width: 100%; border-collapse: collapse; margin-top: 16px; }
         .size-table th, .size-table td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border); color: var(--text); font-size: 8px; }
         .size-table th { text-transform: uppercase; background: var(--card-bg); }
         .size-table td { color: var(--text-secondary); }
-        .track-result { margin-top: 20px; padding: 20px; background: var(--card-bg); border-left: 3px solid var(--text); }
+        .track-result { margin-top: 20px; padding: 20px; background: var(--card-bg); border-left: 3px solid var(--bf-red); }
         .track-result h4 { margin-bottom: 8px; color: var(--text); text-transform: uppercase; font-size: 10px; }
         .track-result p { color: var(--text-secondary); margin-bottom: 4px; font-size: 9px; }
         .track-timeline { margin-top: 20px; position: relative; padding-left: 24px; }
         .track-timeline::before { content: ''; position: absolute; left: 6px; top: 0; bottom: 0; width: 2px; background: var(--border); }
         .track-step { position: relative; padding-bottom: 24px; }
-        .track-step::before { content: ''; position: absolute; left: -22px; top: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--text); border: 2px solid var(--bg); }
+        .track-step::before { content: ''; position: absolute; left: -22px; top: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--bf-red); border: 2px solid var(--bg); }
         .track-step.completed::before { background: #22c55e; }
         .track-step span { color: var(--text); display: block; margin-bottom: 4px; font-size: 9px; }
         .track-step small { color: var(--text-secondary); font-size: 8px; }
@@ -354,7 +371,7 @@
         .no-products h3 { font-size: 14px; margin-bottom: 8px; color: var(--text); text-transform: uppercase; }
 
         .checkout-input { width: 100%; padding: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: 'Press Start 2P', cursive; font-size: 9px; outline: none; transition: border-color 0.2s; }
-        .checkout-input:focus { border-color: var(--text); }
+        .checkout-input:focus { border-color: var(--bf-red); }
         .checkout-label { display: block; font-size: 9px; margin-bottom: 6px; color: var(--text); }
         
         /* Blog Modal Content */
@@ -363,10 +380,10 @@
     </style>
 </head>
 <body>
-    <button class="luxury-toggle" id="luxuryToggle" onclick="toggleLuxuryMode()" aria-label="Toggle dark mode">
+    <button class="luxury-toggle" id="luxuryToggle" onclick="toggleLuxuryMode()" aria-label="Toggle light mode">
         <div class="luxury-toggle-knob"></div>
-        <span class="luxury-toggle-label luxury-toggle-label-off">LUX</span>
-        <span class="luxury-toggle-label luxury-toggle-label-on">CRT</span>
+        <span class="luxury-toggle-label luxury-toggle-label-off">BF</span>
+        <span class="luxury-toggle-label luxury-toggle-label-on">LT</span>
     </button>
 
     <div class="mobile-menu-overlay" id="mobileMenuOverlay" onclick="toggleMobileMenu()"></div>
@@ -380,7 +397,7 @@
     </div>
 
     <div class="announcement">
-        🚀 NEW DROPS LIVE: TRACKSUITS, JORTS & MORE. JOIN A CLAN FOR EARLY ACCESS.
+        🔥 BLACK FRIDAY SALE: 30% OFF EVERYTHING! USE CODE: FAMILY30
     </div>
 
     <header>
@@ -435,9 +452,9 @@
                 <div class="hero-slide">
                     <img src="https://res.cloudinary.com/dzosy1sic/image/upload/v1790036506/7B51F1B3-0199-4B68-9E24-E00A818C1CFB_v6vuwr.png" alt="yrnFAMILY Slide 2">
                     <div class="hero-overlay">
-                        <h1>NEW DROPS ACTIVE.</h1>
-                        <p>Tracksuits, Jorts, and Essentials. Limited quantities.</p>
-                        <a onclick="showSection('shop')" class="hero-btn" style="cursor:pointer;">Shop New Arrivals</a>
+                        <h1>BLACK FRIDAY ACTIVE.</h1>
+                        <p>Tracksuits, Jorts, and Essentials. 30% OFF Limited quantities.</p>
+                        <a onclick="showSection('shop')" class="hero-btn" style="cursor:pointer;">Shop Sale</a>
                     </div>
                 </div>
             </div>
@@ -719,7 +736,7 @@
             const body = document.body;
             const toggle = document.getElementById('luxuryToggle');
             isLuxuryMode = !isLuxuryMode;
-            if (isLuxuryMode) { body.setAttribute('data-theme', 'dark'); toggle.classList.add('active'); } 
+            if (isLuxuryMode) { body.setAttribute('data-theme', 'light'); toggle.classList.add('active'); } 
             else { body.removeAttribute('data-theme'); toggle.classList.remove('active'); }
         }
 
@@ -820,13 +837,9 @@
             updateCart();
         }
 
+        // REMOVED SIZE PRICING MODIFIER
         function getAdjustedPrice(basePrice, size) {
-            let modifier = 0;
-            if (size === 'XS') modifier = -2.0;
-            else if (size === 'S' || size === 'M') modifier = -1.5;
-            else if (size === 'XL') modifier = 3.0;
-            else if (size === 'XXL') modifier = 3.5;
-            return Math.max(0, basePrice + modifier);
+            return basePrice;
         }
 
         const colorHex = {
@@ -841,7 +854,8 @@
             // NEW DROPS: TRACKSUIT (2 Colors) - Added secondImg for sliding
             { 
                 name: "VELOCITY TRACKSUIT", 
-                price: 23, 
+                price: 28, 
+                discountPercent: 30,
                 img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1796164766/8D1D7E17-B3BE-4AC8-A4E6-BB13706B7913_hymsdp.png", 
                 secondImg: "https://res.cloudinary.com/dzosy1sic/image/upload/v1796164767/D75760A7-5175-4C19-B194-128242B2D361_uxusqr.png",
                 category: "tracksuits", 
@@ -855,7 +869,8 @@
             // NEW DROPS: UNDERWEARS - Added secondImg
             { 
                 name: "BOXERS FROM THE HOUSE (CHECKERED-BAND)", 
-                price: 10, 
+                price: 9.8, 
+                discountPercent: 30,
                 img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1795669733/566019C7-8341-4430-B76E-B35AD623EB86_ry9ghb.png", 
                 secondImg: "https://res.cloudinary.com/dzosy1sic/image/upload/v1795669733/A9352A49-3C7A-475F-8012-BB76EA5C99C7_vea7dt.png",
                 category: "bottoms", 
@@ -873,7 +888,8 @@
             // NEW DROPS: BUTTON UP SHIRT - Added secondImg (using same img as placeholder since no specific 2nd provided, but structure allows it)
             { 
                 name: "CITYBOIZ OVERSHIRT", 
-                price: 17, 
+                price: 18, 
+                discountPercent: 30,
                 img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1795371642/EB28F13B-9DED-4E47-BFF0-E0E7338D4870_kipbky.png", 
                 secondImg: "https://res.cloudinary.com/dzosy1sic/image/upload/v1795371643/33E415B8-97CD-4D45-A9D7-1E6D6C5DE967_qysmw5.png", 
                 category: "shirts", 
@@ -883,7 +899,8 @@
             // NEW DROPS: BANDOS - Added secondImg
             { 
                 name: "BANDOS", 
-                price: 3, 
+                price: 2500, // SET TO 2500 NGN
+                discountPercent: 30,
                 img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1796164768/C69D63E2-8E06-48D6-99B7-43DD3E9DB1F2_cssvus.png", 
                 secondImg: "https://res.cloudinary.com/dzosy1sic/image/upload/v1796164767/55706EF4-64E5-437B-A0C6-4E4810BF83E8_robzzi.png",
                 category: "accessories", 
@@ -894,6 +911,7 @@
             { 
                 name: "WASHED-DENIM JORT", 
                 price: 16, 
+                discountPercent: 30,
                 img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1795667374/B8C00CD4-ACED-4C8A-9A65-A886D3A71D65_wdgpph.png", 
                 secondImg: "https://res.cloudinary.com/dzosy1sic/image/upload/v1795667374/6B75F703-4EE6-4724-A387-43371C8C251D_xgmdlm.png",
                 category: "bottoms", 
@@ -904,6 +922,7 @@
             { 
                 name: "CANC BASEBALL JORT", 
                 price: 13, 
+                discountPercent: 30,
                 img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1796168368/5834BF16-6634-4CF0-99D8-BA0FEEA73E1A_eexdhh.png", 
                 category: "bottoms", 
                 soldOut: false, 
@@ -911,25 +930,25 @@
             },
             
             // LEGACY ITEMS (Static)
-            { name: "AURA EDITION STRAP", price: 22, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789960334/84D745C2-9878-43B5-8D30-E37F554FB7D1_ztupxu.jpg", category: "belts", soldOut: false, availableSizes: ['90cm', '100cm', '110cm'], hasSimpleColors: true },
-            { name: "SWAGUU LADIES MINI-GOWN W-MAROONED", price: 17.5, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789966932/DB9F7881-2869-47DE-A842-4F4F97216DB9_dgdwv6.png", category: "shirts", soldOut: false, availableSizes: ['XS', 'S', 'M', 'L'] },
-            { name: "BLACK SWAGUU CRABBED TEE", price: 18, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789966784/FA8DC86D-AB25-45D3-BD3B-9E3879BB8374_abuuna.png", category: "shirts", soldOut: false, availableSizes: ['S', 'M', 'L', 'XL', 'XXL'] },
-            { name: "[Y2K] SGFMCLAGOS TEE", price: 17.9, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789967864/7EC9DAD3-88D0-43FE-805D-AAED29B53B8A_ojtmtd.png", category: "shirts", soldOut: false, availableSizes: ['M', 'L', 'XL'] },
-            { name: "YAMI'S TEE WHITE", price: 17.5, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789922848/1A73173E-6D6C-460D-8772-F23B840FF56C_zpl8ie.jpg", category: "shirts", soldOut: false, availableSizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'] },
-            { name: "yrnSWAGGERNOMETRY SHIRT LONG SLEEVE EDITION [PINK]", price: 25, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1790119519/703EA826-886E-4CAE-995E-50028CED3F3D_kmu2ou.png", category: "shirts", soldOut: false, availableSizes: ['M', 'L', 'XL', 'XXL'] },
-            { name: "SWAGUU C-TIPPED SHIRT [WHITE-MAROON]", price: 18.9, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1790037208/90745189-EB23-4E40-92C0-85F6F4BC2CF7_trrvuj.png", category: "shirts", soldOut: false, availableSizes: ['M', 'L', 'XL', 'XXL'] },
-            { name: "SWAGUU C-TIPPED LADIES MINI GOWN [WHITE-PCAMOE]", price: 17.5, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789869339/D03AACE8-0021-4974-A008-73AB464BE46B_oav5gy.png", category: "shirts", soldOut: false, availableSizes: ['XS', 'S', 'M'] },
-            { name: "XAINTS INVERSED NECKED POLO [GREEN]", price: 27.5, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789869344/3B04BC78-0154-487B-B9F1-F9D36DCE39E6_jkb0td.png", category: "shirts", soldOut: false, availableSizes: ['M', 'L', 'XL', 'XXL'] },
-            { name: "S-PARADISE DOUBLE-COLOURED POLO [GREEN]", price: 26, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1790108219/6F9BED7F-5DC1-472B-8680-0BDC16FCDC0D_kgcvwt.png", category: "shirts", soldOut: false, availableSizes: ['S', 'M', 'L'] },
-            { name: "Y2K STACKARD SIMPLE POLO [BLACK]", price: 22, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789966508/B894B5BF-4402-4F85-8821-0A55D9507786_rjjon4.png", category: "shirts", soldOut: false, availableSizes: ['XS', 'S', 'M', 'L', 'XL'] },
-            { name: "Y2K STACKARD SIMPLE LADIES MINI GOWN [BLACK]", price: 16.85, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789965930/E71F3935-89F8-490D-A9F7-7FF8AF44C69D_vsfysv.png", category: "shirts", soldOut: false, availableSizes: ['XS', 'S', 'M'] },
-            { name: "AUFTRIFTT BASIC TEE", price: 11, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789966766/9C77A483-FD77-4524-8F74-44195CAB475C_trtifn.png", category: "shirts", soldOut: false, availableSizes: ['S', 'M', 'L', 'XL', 'XXL'] },
-            { name: "NAIJA SWAG TEE", price: 17.5, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789965947/6F85F29D-F693-4F8B-8031-23AB0710153E_azrtmx.png", category: "shirts", soldOut: false, availableSizes: ['M', 'L', 'XL'] },
-            { name: "yrnFAMILY-S.L.A SLIMMED BASIC LONG-SLEEVED [BLACK]", price: 10.45, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789966936/132DC97E-8B99-42F4-8F5A-30143659A503_axqrzq.png", category: "shirts", soldOut: false, availableSizes: ['S', 'M', 'L'] },
-            { name: "yrnFAMILY-S.L.A SLIMMED BASIC LONG-SLEEVED [WHITE]", price: 10.45, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789966931/7B2885B3-50E7-4F2E-B824-0C0C57DC7387_utk6ri.png", category: "shirts", soldOut: false, availableSizes: ['S', 'M', 'L'] },
-            { name: "SLEEVELESS SWAGGERLISA EDITIONED SHIRT", price: 15, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1790119489/306F8D3C-C28B-4FBF-9ED4-4B6D24213191_eox2jy.png", category: "shirts", soldOut: false, availableSizes: ['M', 'L', 'XL'] },
-            { name: "BRUSHED QUADRACOLOURED POLO (yF EDITIONED)", price: 29.5, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789966455/0402C044-882A-4B6A-96EC-70DB944C2FEF_jjv6en.png", category: "shirts", soldOut: false, availableSizes: ['M', 'L', 'XL', 'XXL'] },
-            { name: "AUTRIFTT TEE CAMOED EDITION", price: 19, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789965941/A4FFBA27-9015-4662-AA85-F4E4467018DF_l04nk1.png", category: "shirts", soldOut: false, availableSizes: ['M', 'L', 'XL'] }
+            { name: "AURA EDITION STRAP", price: 22, discountPercent: 30, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789960334/84D745C2-9878-43B5-8D30-E37F554FB7D1_ztupxu.jpg", category: "belts", soldOut: false, availableSizes: ['90cm', '100cm', '110cm'], hasSimpleColors: true },
+            { name: "SWAGUU LADIES MINI-GOWN W-MAROONED", price: 17.5, discountPercent: 30, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789966932/DB9F7881-2869-47DE-A842-4F4F97216DB9_dgdwv6.png", category: "shirts", soldOut: false, availableSizes: ['XS', 'S', 'M', 'L'] },
+            { name: "BLACK SWAGUU CRABBED TEE", price: 18, discountPercent: 30, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789966784/FA8DC86D-AB25-45D3-BD3B-9E3879BB8374_abuuna.png", category: "shirts", soldOut: false, availableSizes: ['S', 'M', 'L', 'XL', 'XXL'] },
+            { name: "[Y2K] SGFMCLAGOS TEE", price: 17.9, discountPercent: 30, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789967864/7EC9DAD3-88D0-43FE-805D-AAED29B53B8A_ojtmtd.png", category: "shirts", soldOut: false, availableSizes: ['M', 'L', 'XL'] },
+            { name: "YAMI'S TEE WHITE", price: 17.5, discountPercent: 30, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789922848/1A73173E-6D6C-460D-8772-F23B840FF56C_zpl8ie.jpg", category: "shirts", soldOut: false, availableSizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'] },
+            { name: "yrnSWAGGERNOMETRY SHIRT LONG SLEEVE EDITION [PINK]", price: 25, discountPercent: 30, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1790119519/703EA826-886E-4CAE-995E-50028CED3F3D_kmu2ou.png", category: "shirts", soldOut: false, availableSizes: ['M', 'L', 'XL', 'XXL'] },
+            { name: "SWAGUU C-TIPPED SHIRT [WHITE-MAROON]", price: 18.9, discountPercent: 30, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1790037208/90745189-EB23-4E40-92C0-85F6F4BC2CF7_trrvuj.png", category: "shirts", soldOut: false, availableSizes: ['M', 'L', 'XL', 'XXL'] },
+            { name: "SWAGUU C-TIPPED LADIES MINI GOWN [WHITE-PCAMOE]", price: 17.5, discountPercent: 30, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789869339/D03AACE8-0021-4974-A008-73AB464BE46B_oav5gy.png", category: "shirts", soldOut: false, availableSizes: ['XS', 'S', 'M'] },
+            { name: "XAINTS INVERSED NECKED POLO [GREEN]", price: 27.5, discountPercent: 30, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789869344/3B04BC78-0154-487B-B9F1-F9D36DCE39E6_jkb0td.png", category: "shirts", soldOut: false, availableSizes: ['M', 'L', 'XL', 'XXL'] },
+            { name: "S-PARADISE DOUBLE-COLOURED POLO [GREEN]", price: 26, discountPercent: 30, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1790108219/6F9BED7F-5DC1-472B-8680-0BDC16FCDC0D_kgcvwt.png", category: "shirts", soldOut: false, availableSizes: ['S', 'M', 'L'] },
+            { name: "Y2K STACKARD SIMPLE POLO [BLACK]", price: 22, discountPercent: 30, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789966508/B894B5BF-4402-4F85-8821-0A55D9507786_rjjon4.png", category: "shirts", soldOut: false, availableSizes: ['XS', 'S', 'M', 'L', 'XL'] },
+            { name: "Y2K STACKARD SIMPLE LADIES MINI GOWN [BLACK]", price: 16.85, discountPercent: 30, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789965930/E71F3935-89F8-490D-A9F7-7FF8AF44C69D_vsfysv.png", category: "shirts", soldOut: false, availableSizes: ['XS', 'S', 'M'] },
+            { name: "AUFTRIFTT BASIC TEE", price: 11, discountPercent: 30, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789966766/9C77A483-FD77-4524-8F74-44195CAB475C_trtifn.png", category: "shirts", soldOut: false, availableSizes: ['S', 'M', 'L', 'XL', 'XXL'] },
+            { name: "NAIJA SWAG TEE", price: 17.5, discountPercent: 30, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789965947/6F85F29D-F693-4F8B-8031-23AB0710153E_azrtmx.png", category: "shirts", soldOut: false, availableSizes: ['M', 'L', 'XL'] },
+            { name: "yrnFAMILY-S.L.A SLIMMED BASIC LONG-SLEEVED [BLACK]", price: 10.45, discountPercent: 30, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789966936/132DC97E-8B99-42F4-8F5A-30143659A503_axqrzq.png", category: "shirts", soldOut: false, availableSizes: ['S', 'M', 'L'] },
+            { name: "yrnFAMILY-S.L.A SLIMMED BASIC LONG-SLEEVED [WHITE]", price: 10.45, discountPercent: 30, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789966931/7B2885B3-50E7-4F2E-B824-0C0C57DC7387_utk6ri.png", category: "shirts", soldOut: false, availableSizes: ['S', 'M', 'L'] },
+            { name: "SLEEVELESS SWAGGERLISA EDITIONED SHIRT", price: 15, discountPercent: 30, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1790119489/306F8D3C-C28B-4FBF-9ED4-4B6D24213191_eox2jy.png", category: "shirts", soldOut: false, availableSizes: ['M', 'L', 'XL'] },
+            { name: "BRUSHED QUADRACOLOURED POLO (yF EDITIONED)", price: 29.5, discountPercent: 30, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789966455/0402C044-882A-4B6A-96EC-70DB944C2FEF_jjv6en.png", category: "shirts", soldOut: false, availableSizes: ['M', 'L', 'XL', 'XXL'] },
+            { name: "AUTRIFTT TEE CAMOED EDITION", price: 19, discountPercent: 30, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789965941/A4FFBA27-9015-4662-AA85-F4E4467018DF_l04nk1.png", category: "shirts", soldOut: false, availableSizes: ['M', 'L', 'XL'] }
         ];
 
         function renderProducts(filterType) {
@@ -973,20 +992,35 @@
                     imgHtml = `<img src="${p.img}" alt="${p.name}" style="position:static;opacity:1;width:100%;height:100%;object-fit:cover;">`;
                 }
 
+                // PRICING LOGIC
+                const discount = p.discountPercent || 0;
+                const bfPrice = p.price * (1 - discount / 100);
+                
+                let priceHtml = '';
+                if (discount > 0) {
+                    priceHtml = `
+                        <div class="price-container">
+                            <span class="original-price">${formatPrice(p.price)}</span>
+                            <span class="bf-price">${formatPrice(bfPrice)}</span>
+                        </div>
+                    `;
+                } else {
+                    priceHtml = `<div class="product-price standard-price">${formatPrice(p.price)}</div>`;
+                }
+
                 return `
                     <div class="product-card" onclick="openQuickView(${originalIndex})">
                         <div class="product-img-wrap">
                             ${p.soldOut ? '<span class="sold-out-badge">Sold Out</span>' : ''}
+                            ${discount > 0 ? `<span class="bf-badge">${discount}% OFF</span>` : ''}
                             ${p.preOrder ? '<span class="sold-out-badge" style="background:#3b82f6;color:#fff;">PRE-ORDER</span>' : ''}
                             ${imgHtml}
                             <button class="quick-add" onclick="event.stopPropagation(); openQuickView(${originalIndex})">${hasColors ? 'Select Color' : 'Quick View'}</button>
                         </div>
                         <div class="product-info">
                             <div class="product-name">${p.name}</div>
-                            <div class="product-price">
-                                ${formatPrice(p.price)}
-                                ${hasColors ? '<span style="font-size:8px;color:var(--text-secondary);margin-left:6px;">+ COLORS</span>' : ''}
-                            </div>
+                            ${priceHtml}
+                            ${hasColors ? '<span style="font-size:8px;color:var(--text-secondary);margin-left:6px;">+ COLORS</span>' : ''}
                         </div>
                     </div>
                 `;
@@ -1132,18 +1166,23 @@
             });
             
             currentQVSize = available.includes(isBelt ? '100cm' : 'M') ? (isBelt ? '100cm' : 'M') : available[0];
-            const adjustedPrice = getAdjustedPrice(p.price, currentQVSize);
-            document.getElementById('qvPrice').textContent = formatPrice(adjustedPrice);
+            
+            // CALCULATE BF PRICE FOR QV
+            const discount = p.discountPercent || 0;
+            const bfPrice = p.price * (1 - discount / 100);
+            const finalPrice = getAdjustedPrice(bfPrice, currentQVSize); // No size modifier anymore, but keeps structure
+            
+            document.getElementById('qvPrice').textContent = formatPrice(finalPrice);
             
             const btn = document.getElementById('qvAddBtn');
             if (p.soldOut) { 
                 btn.textContent = 'SOLD OUT'; 
                 btn.disabled = true; 
             } else if (p.preOrder) {
-                btn.textContent = 'Pre-Order — ' + formatPrice(adjustedPrice);
+                btn.textContent = 'Pre-Order — ' + formatPrice(finalPrice);
                 btn.disabled = false;
             } else { 
-                btn.textContent = 'Add to Cart — ' + formatPrice(adjustedPrice); 
+                btn.textContent = 'Add to Cart — ' + formatPrice(finalPrice); 
                 btn.disabled = false; 
             }
 
@@ -1162,11 +1201,16 @@
             document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             currentQVSize = btn.textContent;
-            const adjustedPrice = getAdjustedPrice(currentQVProduct.price, currentQVSize);
-            document.getElementById('qvPrice').textContent = formatPrice(adjustedPrice);
+            
+            // CALCULATE BF PRICE FOR QV
+            const discount = currentQVProduct.discountPercent || 0;
+            const bfPrice = currentQVProduct.price * (1 - discount / 100);
+            const finalPrice = getAdjustedPrice(bfPrice, currentQVSize);
+
+            document.getElementById('qvPrice').textContent = formatPrice(finalPrice);
             const btnAdd = document.getElementById('qvAddBtn');
             if (!currentQVProduct.soldOut) {
-                btnAdd.textContent = (currentQVProduct.preOrder ? 'Pre-Order — ' : 'Add to Cart — ') + formatPrice(adjustedPrice);
+                btnAdd.textContent = (currentQVProduct.preOrder ? 'Pre-Order — ' : 'Add to Cart — ') + formatPrice(finalPrice);
             }
         }
 
@@ -1182,7 +1226,12 @@
 
         function addToCartFromQV() {
             if (!currentQVProduct || currentQVProduct.soldOut) return;
-            const adjustedPrice = getAdjustedPrice(currentQVProduct.price, currentQVSize);
+            
+            // CALCULATE BF PRICE FOR CART
+            const discount = currentQVProduct.discountPercent || 0;
+            const bfPrice = currentQVProduct.price * (1 - discount / 100);
+            const adjustedPrice = getAdjustedPrice(bfPrice, currentQVSize);
+
             const itemData = { 
                 name: currentQVProduct.name, 
                 price: adjustedPrice, 
