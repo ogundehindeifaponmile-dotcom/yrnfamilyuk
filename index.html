@@ -18,7 +18,7 @@
             --sold-out: #666666;
             --hover: #1a1a1a;
             --card-bg: #111111;
-            --announcement-bg: #ff0000;
+            --announcement-bg: #ff0000; /* Red for BF */
             --announcement-text: #ffffff;
             --hero-overlay: rgba(0,0,0,0.85);
             --modal-bg: rgba(0,0,0,0.9);
@@ -32,7 +32,7 @@
             --text: #000000;
             --text-secondary: #666666;
             --border: #e5e5e5;
-            --sold-out: #cccccc;
+            --sold-out: #999999;
             --hover: #f5f5f5;
             --card-bg: #f8f8f8;
             --announcement-bg: #000000;
@@ -42,13 +42,22 @@
         }
 
         body {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 10px;
+            line-height: 1.8;
             background: var(--bg);
             color: var(--text);
-            font-family: 'Press Start 2P', cursive;
-            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
             transition: background var(--transition-speed) ease, color var(--transition-speed) ease;
         }
 
+        /* Typography & Layout */
+        .logo { font-size: 16px; font-weight: 400; letter-spacing: -1px; }
+        .section-title { font-size: 16px; font-weight: 400; margin-bottom: 20px; text-transform: uppercase; }
+        .product-name { font-size: 9px; line-height: 1.6; }
+        .product-price { font-size: 10px; }
+        nav a { font-size: 9px; }
+        
         /* Luxury Toggle */
         .luxury-toggle {
             position: fixed; top: 20px; right: 20px; z-index: 1002;
@@ -69,12 +78,20 @@
         .luxury-toggle.active .luxury-toggle-knob::before { opacity: 1; }
         .luxury-toggle-label {
             position: absolute; top: 50%; transform: translateY(-50%); font-size: 7px;
-            font-weight: bold; text-transform: uppercase; pointer-events: none;
+            font-weight: 400; letter-spacing: 1px; text-transform: uppercase;
+            transition: opacity 0.3s ease; pointer-events: none;
         }
-        .luxury-toggle-label-off { left: 8px; color: #fff; opacity: 1; }
-        .luxury-toggle-label-on { right: 8px; color: #000; opacity: 0; }
+        .luxury-toggle-label-off { right: 8px; color: #666; opacity: 1; }
+        .luxury-toggle-label-on { left: 8px; color: #000; opacity: 0; }
         .luxury-toggle.active .luxury-toggle-label-off { opacity: 0; }
         .luxury-toggle.active .luxury-toggle-label-on { opacity: 1; }
+
+        @media (max-width: 768px) {
+            .luxury-toggle { right: 16px; top: 70px; width: 48px; height: 24px; }
+            .luxury-toggle-knob { width: 18px; height: 18px; }
+            .luxury-toggle.active .luxury-toggle-knob { transform: translateX(24px); }
+            .luxury-toggle-label { font-size: 6px; }
+        }
 
         /* Header */
         header {
@@ -84,410 +101,636 @@
         }
         [data-theme="light"] header { background: rgba(255,255,255,0.95); border-bottom: 1px solid #e5e5e5; }
         .header-top { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; max-width: 1400px; margin: 0 auto; }
-        .logo { text-decoration: none; color: var(--text); transition: color var(--transition-speed) ease; font-size: 14px; }
+        .logo { text-decoration: none; color: var(--text); transition: color var(--transition-speed) ease; }
         .logo span { font-size: 10px; opacity: 0.7; }
-        
-        nav { display: flex; gap: 24px; align-items: center; }
-        nav a { 
-            color: var(--text-secondary); 
-            text-decoration: none; 
-            font-size: 9px; 
-            text-transform: uppercase; 
-            letter-spacing: 1px; 
-            cursor: pointer; 
-            transition: color 0.2s;
+        .header-icons { display: flex; gap: 15px; align-items: center; }
+        .header-icons a { text-decoration: none; color: var(--text); font-size: 9px; letter-spacing: 0.5px; text-transform: uppercase; transition: color var(--transition-speed) ease; cursor: pointer; }
+        .header-icons svg { width: 20px; height: 20px; cursor: pointer; stroke: var(--text); transition: stroke var(--transition-speed) ease; }
+
+        .currency-selector {
+            display: flex; align-items: center; gap: 8px; background: var(--bg);
+            border: 1px solid var(--border); padding: 6px 12px; cursor: pointer; transition: all 0.2s;
+            margin-right: 10px;
         }
-        nav a:hover, nav a.active { color: var(--text); }
-        
-        .header-actions { display: flex; gap: 16px; align-items: center; }
-        .cart-icon { position: relative; cursor: pointer; color: var(--text); }
-        #cartCount { 
-            position: absolute; top: -8px; right: -8px; background: var(--bf-red); 
-            color: #fff; font-size: 8px; width: 16px; height: 16px; border-radius: 50%; 
-            display: flex; align-items: center; justify-content: center; 
+        .currency-selector:hover { border-color: var(--text); }
+        .curr-opt { font-family: 'Press Start 2P', cursive; font-size: 8px; color: var(--text-secondary); transition: all 0.3s ease; }
+        .curr-opt.active { font-size: 11px; font-weight: bold; color: var(--text); }
+
+        nav { border-top: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; transition: border-color var(--transition-speed) ease; }
+        nav::-webkit-scrollbar { display: none; }
+        .nav-inner { display: flex; gap: 0; max-width: 1400px; margin: 0 auto; padding: 0 24px; }
+        nav a { text-decoration: none; color: var(--text-secondary); font-size: 9px; padding: 16px 16px; white-space: nowrap; transition: background 0.2s, color 0.2s ease; border-bottom: 2px solid transparent; cursor: pointer; }
+        nav a:hover { color: var(--text); background: var(--hover); }
+        nav a.active { border-bottom-color: var(--text); color: var(--text); }
+
+        .mobile-menu-btn { display: none; background: none; border: none; cursor: pointer; color: var(--text); padding: 4px; }
+        .mobile-menu-btn svg { width: 24px; height: 24px; stroke: var(--text); }
+        .mobile-menu-panel {
+            position: fixed; top: 0; left: 0; width: 280px; max-width: 80%; height: 100vh;
+            background: var(--bg); z-index: 2002; transform: translateX(-100%);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background var(--transition-speed) ease;
+            overflow-y: auto; padding: 80px 24px 24px; border-right: 1px solid var(--border);
+        }
+        .mobile-menu-panel.open { transform: translateX(0); }
+        .mobile-menu-panel a { display: block; padding: 16px 0; color: var(--text); text-decoration: none; font-size: 10px; border-bottom: 1px solid var(--border); transition: color var(--transition-speed) ease; cursor: pointer; }
+        .mobile-menu-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--modal-bg); z-index: 2001; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+        .mobile-menu-overlay.open { opacity: 1; pointer-events: all; }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn { display: block; }
+            .header-icons a:not(.cart-link) { display: none; }
+            nav { display: none; }
         }
 
-        /* Announcement */
         .announcement {
             position: relative; z-index: 1001; background: var(--announcement-bg); color: var(--announcement-text);
             text-align: center; padding: 12px 16px; font-size: 9px; letter-spacing: 1px; text-transform: uppercase;
             transition: background var(--transition-speed) ease, color var(--transition-speed) ease;
-            font-weight: bold; margin-top: 60px; /* Offset for fixed header */
+            font-weight: bold;
         }
-
-        /* Page Sections */
-        .page-section { display: none; padding-top: 20px; min-height: 100vh; }
-        .page-section.active { display: block; }
 
         /* Hero */
-        #heroSlider { position: relative; height: 80vh; overflow: hidden; margin-bottom: 40px; }
-        .hero-slide { 
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
-            opacity: 0; transition: opacity 1s ease; 
-        }
-        .hero-slide.active { opacity: 1; }
-        .hero-slide img { width: 100%; height: 100%; object-fit: cover; }
-        .hero-overlay { 
-            position: absolute; bottom: 0; left: 0; right: 0; padding: 120px 40px 80px; 
-            background: linear-gradient(transparent 0%, var(--hero-overlay) 60%); 
-            transition: background var(--transition-speed) ease; 
-            display: flex; flex-direction: column; justify-content: flex-end; min-height: 100%; 
-        }
+        .hero { position: relative; top: 0; left: 0; width: 100%; height: 100vh; z-index: 0; overflow: hidden; background: #000; }
+        .hero-slides { position: relative; width: 100%; height: 100%; }
+        .hero-slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.8s ease-in-out; pointer-events: none; }
+        .hero-slide.active { opacity: 1; pointer-events: all; }
+        .hero-slide img { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; }
+        .hero-overlay { position: absolute; bottom: 0; left: 0; right: 0; padding: 120px 40px 80px; background: linear-gradient(transparent 0%, var(--hero-overlay) 60%); transition: background var(--transition-speed) ease; display: flex; flex-direction: column; justify-content: flex-end; min-height: 100%; }
         .hero-overlay h1 { color: #fff; text-shadow: 0 2px 20px rgba(0,0,0,0.8); font-size: 24px; line-height: 1.4; }
         .hero-overlay p { color: rgba(255,255,255,0.9); margin-top: 16px; max-width: 600px; text-shadow: 0 1px 10px rgba(0,0,0,0.8); font-size: 10px; }
-        .hero-btn { 
-            display: inline-block; margin-top: 24px; padding: 16px 32px; background: var(--bf-red); 
-            color: #fff; text-decoration: none; font-weight: 400; letter-spacing: 1.5px; 
-            text-transform: uppercase; border: none; cursor: pointer; transition: opacity 0.2s; font-size: 10px; 
-        }
+        .hero-btn { display: inline-block; margin-top: 24px; padding: 16px 32px; background: var(--bf-red); color: #fff; text-decoration: none; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; border: none; cursor: pointer; transition: opacity 0.2s; font-size: 10px; }
         .hero-btn:hover { opacity: 0.9; }
         .hero-dots { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; z-index: 10; }
         .hero-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.4); border: none; cursor: pointer; transition: background 0.3s ease; }
         .hero-dot.active { background: var(--bf-red); }
 
+        @media (max-width: 768px) {
+            .hero-overlay h1 { font-size: 18px; }
+            .hero-overlay { padding: 80px 24px 60px; }
+        }
+
+        /* Sections */
+        .page-section { display: none; padding-top: 100px; min-height: 100vh; }
+        .page-section.active { display: block; }
+        
+        .section { max-width: 1400px; margin: 0 auto; padding: 60px 24px; position: relative; z-index: 2; background: var(--bg); }
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; }
+        .view-all { font-size: 9px; color: var(--text); text-decoration: none; border-bottom: 1px solid var(--text); padding-bottom: 2px; transition: color var(--transition-speed) ease, border-color var(--transition-speed) ease; cursor: pointer; }
+        
         /* Product Grid */
-        .section-header { padding: 0 24px; max-width: 1400px; margin: 0 auto 40px; }
-        .section-header h1 { font-size: 18px; text-transform: uppercase; margin-bottom: 10px; }
+        .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+        @media (max-width: 1024px) { .product-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 768px) { .product-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
+        @media (max-width: 480px) { .product-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+
+        .product-card { position: relative; cursor: pointer; transition: transform 0.3s ease; }
+        .product-card:hover { transform: translateY(-5px); }
         
-        #productGrid, #shopGrid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 24px;
-            padding: 0 24px;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .product-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            transition: transform 0.3s ease, border-color 0.3s ease;
-            cursor: pointer;
-            position: relative;
-        }
-        .product-card:hover { transform: translateY(-5px); border-color: var(--bf-red); }
-
-        .product-img-wrap {
-            position: relative;
-            height: 350px;
-            overflow: hidden;
-            background: #000;
+        /* UPDATED IMAGE WRAP FOR SLIDING */
+        .product-img-wrap { 
+            position: relative; 
+            width: 100%; 
+            aspect-ratio: 1; 
+            background: var(--card-bg); 
+            overflow: hidden; /* This creates the window effect */
+            transition: background var(--transition-speed) ease; 
+            border-radius: 4px; 
         }
         
+        /* The track that holds both images side-by-side */
         .img-track {
             display: flex;
-            width: 200%;
+            width: 200%; /* Double width for two images */
             height: 100%;
-            transition: transform 0.5s ease;
-        }
-        .img-track img { width: 50%; height: 100%; object-fit: cover; }
-
-        .sold-out-badge { 
-            position: absolute; top: 12px; left: 12px; background: var(--text); color: var(--bg); 
-            font-weight: 400; letter-spacing: 1px; text-transform: uppercase; padding: 6px 12px; 
-            z-index: 3; transition: background var(--transition-speed) ease, color var(--transition-speed) ease; font-size: 8px; 
+            transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
         }
         
+        .img-track img {
+            width: 50%; /* Each image takes half the track (full card width) */
+            height: 100%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        
+        /* On hover, slide the track to the left by 50% */
+        .product-card:hover .img-track {
+            transform: translateX(-50%);
+        }
+
+        .sold-out-badge { position: absolute; top: 12px; left: 12px; background: var(--text); color: var(--bg); font-weight: 400; letter-spacing: 1px; text-transform: uppercase; padding: 6px 12px; z-index: 3; transition: background var(--transition-speed) ease, color var(--transition-speed) ease; font-size: 8px; }
+        
+        /* BLACK FRIDAY BADGE */
         .bf-badge {
             position: absolute; top: 12px; right: 12px; background: var(--bf-red); color: #fff;
             font-weight: 400; letter-spacing: 1px; text-transform: uppercase; padding: 6px 12px;
             z-index: 3; font-size: 8px; border-radius: 2px;
         }
 
-        .quick-add { 
-            position: absolute; bottom: 0; left: 0; right: 0; background: var(--text); color: var(--bg); 
-            text-align: center; padding: 14px; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; 
-            transform: translateY(100%); transition: transform 0.3s ease, background var(--transition-speed) ease, color var(--transition-speed) ease; 
-            z-index: 4; border: none; cursor: pointer; width: 100%; font-family: inherit; font-size: 9px; 
-        }
+        .quick-add { position: absolute; bottom: 0; left: 0; right: 0; background: var(--text); color: var(--bg); text-align: center; padding: 14px; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; transform: translateY(100%); transition: transform 0.3s ease, background var(--transition-speed) ease, color var(--transition-speed) ease; z-index: 4; border: none; cursor: pointer; width: 100%; font-family: inherit; font-size: 9px; }
         .product-card:hover .quick-add { transform: translateY(0); }
+        .product-info { padding: 14px 0 8px; }
+        .product-name { text-transform: uppercase; margin-bottom: 6px; color: var(--text); transition: color var(--transition-speed) ease; }
         
-        .product-info { padding: 14px; }
-        .product-name { text-transform: uppercase; margin-bottom: 6px; color: var(--text); transition: color var(--transition-speed) ease; font-size: 10px; line-height: 1.4; }
-        
+        /* PRICING STYLES */
         .price-container { display: flex; align-items: center; gap: 8px; }
         .original-price { text-decoration: line-through; color: var(--text-secondary); font-size: 9px; }
-        .bf-price { color: var(--bf-red); font-weight: bold; font-size: 10px; }
-        .standard-price { color: var(--text); font-size: 10px; }
+        .bf-price { color: var(--bf-red); font-weight: bold; }
+        .standard-price { color: var(--text); }
+
+        /* Membership Section */
+        .clan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 40px; }
+        @media (max-width: 768px) { .clan-grid { grid-template-columns: 1fr; } }
+        .clan-card {
+            background: var(--card-bg); border: 1px solid var(--border); padding: 30px;
+            text-align: center; transition: all 0.3s ease; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; height: 100%;
+        }
+        .clan-card:hover { border-color: var(--bf-red); transform: translateY(-5px); }
+        .clan-card h3 { font-size: 14px; margin-bottom: 12px; color: var(--text); }
+        .clan-card p { font-size: 9px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 20px; flex-grow: 1; }
+        .clan-btn {
+            display: inline-block; padding: 10px 20px; background: var(--bf-red); color: #fff;
+            text-decoration: none; font-size: 9px; font-weight: bold; letter-spacing: 1px; border: none; cursor: pointer;
+        }
+
+        /* Blog Section */
+        .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        @media (max-width: 768px) { .blog-grid { grid-template-columns: 1fr; } }
+        .blog-card { background: var(--card-bg); border: 1px solid var(--border); overflow: hidden; display: flex; flex-direction: column; }
+        .blog-img { width: 100%; height: 200px; object-fit: cover; }
+        .blog-content { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; }
+        .blog-date { font-size: 8px; color: var(--text-secondary); margin-bottom: 8px; display: block; }
+        .blog-title { font-size: 12px; margin-bottom: 12px; color: var(--text); line-height: 1.4; }
+        .blog-excerpt { font-size: 9px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px; flex-grow: 1; }
+        .read-more { font-size: 9px; color: var(--bf-red); text-decoration: underline; cursor: pointer; margin-top: auto; }
+
+        /* Newsletter */
+        .newsletter { background: var(--bf-red); color: #fff; padding: 80px 24px; text-align: center; transition: background var(--transition-speed) ease, color var(--transition-speed) ease; }
+        .newsletter h2 { font-size: 18px; margin-bottom: 12px; }
+        .newsletter p { font-size: 10px; color: rgba(255,255,255,0.9); margin-bottom: 32px; }
+        [data-theme="light"] .newsletter p { color: #fff; }
+        .newsletter-form { display: flex; max-width: 500px; margin: 0 auto; gap: 0; }
+        .newsletter-form input { flex: 1; padding: 16px 20px; border: none; font-family: inherit; outline: none; background: #fff; color: #000; font-size: 9px; }
+        .newsletter-form button { padding: 16px 32px; background: #000; color: #fff; border: none; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; font-family: inherit; font-size: 9px; }
+
+        /* Footer */
+        footer { border-top: 1px solid var(--border); padding: 60px 24px 40px; max-width: 1400px; margin: 0 auto; transition: border-color var(--transition-speed) ease; }
+        .footer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; margin-bottom: 60px; }
+        @media (max-width: 768px) { .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; } }
+        .footer-col h4 { text-transform: uppercase; margin-bottom: 20px; color: var(--text); font-size: 10px; }
+        .footer-col a { display: block; color: var(--text-secondary); text-decoration: none; margin-bottom: 12px; transition: color 0.2s; cursor: pointer; font-size: 9px; }
+        .footer-col a:hover { color: var(--bf-red); }
+        .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 30px; border-top: 1px solid var(--border); color: var(--text-secondary); font-size: 8px; }
+        .payment-icons { display: flex; gap: 10px; }
+        .payment-icons svg { width: 38px; height: 24px; opacity: 0.6; }
 
         /* Cart Drawer */
-        #cartOverlay {
-            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0,0,0,0.5); z-index: 2000;
-            opacity: 0; pointer-events: none; transition: opacity 0.3s;
-        }
-        #cartOverlay.open { opacity: 1; pointer-events: auto; }
-        
-        #cartDrawer {
-            position: fixed; top: 0; right: -400px; width: 400px; height: 100vh;
-            background: var(--bg); border-left: 1px solid var(--border);
-            z-index: 2001; transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            display: flex; flex-direction: column;
-        }
-        #cartDrawer.open { right: 0; }
-        
-        .cart-header { padding: 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
-        .cart-header h2 { font-size: 14px; text-transform: uppercase; }
-        .close-cart { background: none; border: none; color: var(--text); font-size: 24px; cursor: pointer; }
-        
-        #cartItems { flex: 1; overflow-y: auto; padding: 24px; }
-        .cart-item { display: flex; gap: 16px; margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 24px; }
-        .cart-item img { width: 80px; height: 100px; object-fit: cover; background: #000; }
+        .cart-overlay { position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: var(--modal-bg); z-index: 2000; opacity: 0; pointer-events: none; transition: opacity 0.3s, background var(--transition-speed) ease; }
+        .cart-overlay.open { opacity: 1; pointer-events: all; }
+        .cart-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: 420px; max-width: 100%; background: var(--bg); z-index: 2001; transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background var(--transition-speed) ease; display: flex; flex-direction: column; border-left: 1px solid var(--border); }
+        .cart-overlay.open + .cart-drawer, .cart-drawer.open { transform: translateX(0); }
+        .cart-header { display: flex; justify-content: space-between; align-items: center; padding: 24px; border-bottom: 1px solid var(--border); }
+        .cart-header h3 { color: var(--text); font-size: 12px; }
+        .cart-close { background: none; border: none; font-size: 24px; cursor: pointer; padding: 4px; color: var(--text); font-family: inherit; }
+        .cart-items { flex: 1; overflow-y: auto; padding: 0 24px; }
+        .cart-item { display: flex; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--border); }
+        .cart-item img { width: 80px; height: 80px; object-fit: cover; border-radius: 4px; background: var(--card-bg); }
         .cart-item-details { flex: 1; }
         .cart-item-name { text-transform: uppercase; margin-bottom: 4px; color: var(--text); font-size: 9px; }
         .cart-item-variant { color: var(--text-secondary); margin-bottom: 8px; font-size: 8px; }
         .cart-item-price { color: var(--bf-red); font-size: 10px; }
         .cart-item-actions { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
         .qty-btn { width: 28px; height: 28px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; display: flex; align-items: center; justify-content: center; font-family: inherit; font-size: 12px; }
-        .remove-item { background: none; border: none; color: var(--text-secondary); cursor: pointer; font-size: 8px; text-transform: uppercase; margin-left: auto; }
-        
-        .cart-footer { padding: 24px; border-top: 1px solid var(--border); background: var(--card-bg); }
-        .cart-total-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 10px; }
-        .checkout-btn { 
-            width: 100%; padding: 18px; background: var(--bf-red); color: #fff; border: none; 
-            font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; 
-            font-family: inherit; font-size: 10px; margin-top: 16px;
-        }
+        .qty-btn:hover { background: var(--hover); }
+        .cart-item-qty { min-width: 20px; text-align: center; color: var(--text); }
+        .remove-item { color: var(--text-secondary); text-decoration: underline; cursor: pointer; background: none; border: none; margin-left: auto; font-family: inherit; font-size: 9px; }
+        .remove-item:hover { color: #ff4444; }
+        .cart-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px; text-align: center; }
+        .cart-empty p { color: var(--text-secondary); margin-bottom: 24px; font-size: 10px; }
+        .cart-empty a { display: inline-block; padding: 14px 36px; background: var(--bf-red); color: #fff; text-decoration: none; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; border: none; font-family: inherit; font-size: 9px; }
+        .cart-footer { padding: 24px; border-top: 1px solid var(--border); }
+        .cart-total-row { display: flex; justify-content: space-between; margin-bottom: 8px; }
+        .cart-total-label { color: var(--text); font-size: 10px; }
+        .cart-total-amount { color: var(--text); font-size: 12px; }
+        .checkout-btn { width: 100%; padding: 18px; background: var(--bf-red); color: #fff; border: none; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; font-family: inherit; font-size: 10px; margin-top: 16px;}
+        .checkout-btn:hover { opacity: 0.85; }
 
         /* Modals */
-        .modal-overlay {
-            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-            background: var(--modal-bg); z-index: 3000;
-            display: none; align-items: center; justify-content: center;
-            padding: 20px;
-        }
-        .modal-overlay.open { display: flex; }
-        
-        .qv-modal {
-            background: var(--bg); border: 1px solid var(--border);
-            max-width: 900px; width: 100%; max-height: 90vh; overflow-y: auto;
-            display: grid; grid-template-columns: 1fr 1fr; position: relative;
-        }
-        @media (max-width: 768px) { .qv-modal { grid-template-columns: 1fr; } }
-        
-        .qv-images { height: 500px; background: #000; }
-        .qv-images img { width: 100%; height: 100%; object-fit: contain; }
-        .qv-info { padding: 40px; display: flex; flex-direction: column; }
-        .qv-info h2 { text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; color: var(--text); font-size: 14px; }
-        .qv-price { margin-bottom: 24px; color: var(--bf-red); font-size: 18px; font-weight: bold; }
-        
-        .size-grid, .color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(50px, 1fr)); gap: 8px; margin-bottom: 24px; }
-        .size-btn, .color-btn { 
-            border: 1px solid var(--border); background: var(--bg); color: var(--text);
-            padding: 10px; cursor: pointer; font-family: inherit; font-size: 9px;
-            text-transform: uppercase; transition: all 0.2s;
-        }
-        .size-btn.active, .color-btn.active, .size-btn:hover, .color-btn:hover {
-            background: var(--bf-red); color: #fff; border-color: var(--bf-red);
-        }
-        .color-swatch { width: 20px; height: 20px; border-radius: 50%; display: inline-block; margin-right: 5px; vertical-align: middle; border: 1px solid #fff; }
+        .modal-overlay { position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: var(--modal-bg); z-index: 3000; opacity: 0; pointer-events: none; transition: opacity 0.3s, background var(--transition-speed) ease; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .modal-overlay.open { opacity: 1; pointer-events: all; }
+        .quick-view-modal { background: var(--bg); max-width: 900px; width: 100%; max-height: 90vh; overflow-y: auto; display: grid; grid-template-columns: 1fr 1fr; position: relative; transition: background var(--transition-speed) ease; border: 1px solid var(--border); }
+        @media (max-width: 768px) { .quick-view-modal { grid-template-columns: 1fr; } }
+        .qv-images { position: relative; background: var(--card-bg); min-height: 400px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .qv-images img { width: 100%; height: 100%; max-height: 60vh; object-fit: contain; transition: opacity 0.3s ease; }
+        .qv-info { padding: 40px; }
+        .qv-info h2 { text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; color: var(--text); font-size: 12px; }
+        .qv-price { margin-bottom: 24px; color: var(--bf-red); font-size: 14px; font-weight: bold; }
+        .qv-sizes { margin-bottom: 24px; }
+        .qv-sizes label { display: block; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; color: var(--text); font-size: 9px; }
+        .size-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+        .color-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 8px; }
+        .color-btn { text-transform: capitalize; padding: 10px 4px; font-size: 7px; display: flex; align-items: center; justify-content: center; text-align: center; min-height: 40px; border: 1px solid var(--border); background: var(--bg); cursor: pointer; transition: all 0.2s; font-family: inherit; color: var(--text); }
+        .color-swatch { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--border); margin-bottom: 4px; transition: all 0.2s; display: inline-block; }
+        .color-btn:hover .color-swatch, .color-btn.active .color-swatch { border-color: var(--bf-red); transform: scale(1.1); box-shadow: 0 0 10px rgba(255, 0, 0, 0.4); }
+        .size-btn { border: 1px solid var(--border); background: var(--bg); cursor: pointer; transition: all 0.2s; font-family: inherit; color: var(--text); font-size: 9px; padding: 14px 8px; }
+        .size-btn:hover:not(:disabled), .size-btn.active, .color-btn:hover, .color-btn.active { background: var(--bf-red); color: #fff; border-color: var(--bf-red); }
+        .size-btn:disabled, .color-btn:disabled { opacity: 0.3; cursor: not-allowed; text-decoration: line-through; }
+        .qv-add-btn { width: 100%; padding: 18px; background: var(--bf-red); color: #fff; border: none; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; font-family: inherit; font-size: 10px; }
+        .qv-add-btn:hover { opacity: 0.85; }
+        .qv-add-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .qv-close { position: absolute; top: 16px; right: 16px; background: var(--bg); border: 1px solid var(--border); width: 40px; height: 40px; font-size: 20px; cursor: pointer; z-index: 10; display: flex; align-items: center; justify-content: center; color: var(--text); font-family: inherit; }
 
-        /* Mobile Menu */
-        .mobile-menu-btn { display: none; background: none; border: none; color: var(--text); font-size: 24px; cursor: pointer; }
-        @media (max-width: 768px) {
-            nav { display: none; }
-            .mobile-menu-btn { display: block; }
-            #productGrid, #shopGrid { grid-template-columns: 1fr; }
-            #cartDrawer { width: 100%; right: -100%; }
-        }
+        /* Info Modals */
+        .info-overlay { position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: var(--modal-bg); z-index: 3000; opacity: 0; pointer-events: none; transition: opacity 0.3s; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .info-overlay.open { opacity: 1; pointer-events: all; }
+        .info-modal { background: var(--bg); max-width: 600px; width: 100%; max-height: 85vh; overflow-y: auto; position: relative; padding: 40px; transition: background var(--transition-speed) ease; border: 1px solid var(--border); }
+        .info-modal h2 { margin-bottom: 24px; color: var(--text); text-transform: uppercase; font-size: 14px; }
+        .info-modal p, .info-modal li { color: var(--text-secondary); margin-bottom: 12px; font-size: 9px; }
+        .info-modal ul { padding-left: 20px; margin-bottom: 16px; }
+        .info-modal .info-close { position: absolute; top: 16px; right: 16px; background: none; border: none; font-size: 24px; cursor: pointer; color: var(--text); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-family: inherit; }
+        .info-modal .form-group { margin-bottom: 20px; }
+        .info-modal label { display: block; text-transform: uppercase; margin-bottom: 8px; color: var(--text); font-size: 9px; }
+        .info-modal input, .info-modal select { width: 100%; padding: 14px 16px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: inherit; outline: none; transition: border-color 0.2s; font-size: 9px; }
+        .info-modal input:focus, .info-modal select:focus { border-color: var(--bf-red); }
+        .info-modal .submit-btn { width: 100%; padding: 16px; background: var(--bf-red); color: #fff; border: none; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; font-family: inherit; font-size: 9px; }
+        .info-modal .submit-btn:hover { opacity: 0.85; }
+        .size-table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+        .size-table th, .size-table td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border); color: var(--text); font-size: 8px; }
+        .size-table th { text-transform: uppercase; background: var(--card-bg); }
+        .size-table td { color: var(--text-secondary); }
+        .track-result { margin-top: 20px; padding: 20px; background: var(--card-bg); border-left: 3px solid var(--bf-red); }
+        .track-result h4 { margin-bottom: 8px; color: var(--text); text-transform: uppercase; font-size: 10px; }
+        .track-result p { color: var(--text-secondary); margin-bottom: 4px; font-size: 9px; }
+        .track-timeline { margin-top: 20px; position: relative; padding-left: 24px; }
+        .track-timeline::before { content: ''; position: absolute; left: 6px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+        .track-step { position: relative; padding-bottom: 24px; }
+        .track-step::before { content: ''; position: absolute; left: -22px; top: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--bf-red); border: 2px solid var(--bg); }
+        .track-step.completed::before { background: #22c55e; }
+        .track-step span { color: var(--text); display: block; margin-bottom: 4px; font-size: 9px; }
+        .track-step small { color: var(--text-secondary); font-size: 8px; }
+        .no-products { grid-column: 1 / -1; text-align: center; padding: 80px 24px; color: var(--text-secondary); }
+        .no-products h3 { font-size: 14px; margin-bottom: 8px; color: var(--text); text-transform: uppercase; }
+
+        .checkout-input { width: 100%; padding: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: 'Press Start 2P', cursive; font-size: 9px; outline: none; transition: border-color 0.2s; }
+        .checkout-input:focus { border-color: var(--bf-red); }
+        .checkout-label { display: block; font-size: 9px; margin-bottom: 6px; color: var(--text); }
+        
+        /* Blog Modal Content */
+        .blog-full-content { font-size: 10px; line-height: 1.8; color: var(--text-secondary); margin-top: 20px; }
+        .blog-full-content p { margin-bottom: 15px; }
     </style>
 </head>
 <body>
-
-    <!-- Toggle -->
     <button class="luxury-toggle" id="luxuryToggle" onclick="toggleLuxuryMode()" aria-label="Toggle light mode">
         <div class="luxury-toggle-knob"></div>
         <span class="luxury-toggle-label luxury-toggle-label-off">BF</span>
         <span class="luxury-toggle-label luxury-toggle-label-on">LT</span>
     </button>
 
-    <!-- Announcement -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay" onclick="toggleMobileMenu()"></div>
+    <div class="mobile-menu-panel" id="mobileMenuPanel">
+        <a onclick="showSection('home'); toggleMobileMenu();">Home</a>
+        <a onclick="showSection('membership'); toggleMobileMenu();">Join The Clans</a>
+        <a onclick="showSection('shop'); toggleMobileMenu();">Shop All</a>
+        <a onclick="showSection('blog'); toggleMobileMenu();">Blog</a>
+        <a onclick="openSizeGuide(); toggleMobileMenu();">Size Guide</a>
+        <a onclick="openTrackOrder(); toggleMobileMenu();">Track Order</a>
+    </div>
+
     <div class="announcement">
         🔥 BLACK FRIDAY SALE: 30% OFF EVERYTHING! USE CODE: FAMILY30
     </div>
 
-    <!-- Header -->
     <header>
         <div class="header-top">
-            <a href="#" class="logo" onclick="showSection('home')">yrnFAMILY <span>©2026</span></a>
-            
-            <nav>
-                <a data-cat="home" onclick="showSection('home')" class="active">Home</a>
-                <a data-cat="shop" onclick="showSection('shop')">Shop</a>
-                <a data-cat="membership" onclick="showSection('membership')">Clans</a>
-                <a data-cat="blog" onclick="showSection('blog')">Journal</a>
-            </nav>
-
-            <div class="header-actions">
-                <div class="cart-icon" onclick="toggleCart()">
-                    🛒
-                    <span id="cartCount">0</span>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+                </svg>
+            </button>
+            <a href="#" class="logo" onclick="showSection('home')">yrnFAMILY<span> DIGITAL VAULT</span></a>
+            <div class="header-icons">
+                <!-- Currency Selector Moved Left to avoid overlap -->
+                <div class="currency-selector" id="currencySelector" onclick="cycleCurrency()" title="Click to change currency">
+                    <span class="curr-opt" id="curr-USD">USD</span>
+                    <span class="curr-opt" id="curr-NGN">NGN</span>
+                    <span class="curr-opt" id="curr-GBP">GBP</span>
                 </div>
-                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+
+                <a onclick="showSection('blog')">Blog</a>
+                <a onclick="showSection('membership')">Clans</a>
+                
+                <a class="cart-link" onclick="toggleCart(event)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M6 6h15l-1.5 9h-12L6 6z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M6 6L5 3H2"/>
+                    </svg>
+                    <span id="cartCount" style="font-size:9px; margin-left:4px;"></span>
+                </a>
             </div>
         </div>
+        <nav>
+            <div class="nav-inner">
+                <a onclick="showSection('home')" class="active" data-cat="home">Home</a>
+                <a onclick="showSection('membership')" data-cat="membership">Join Clans</a>
+                <a onclick="showSection('shop')" data-cat="shop">Shop</a>
+                <a onclick="showSection('blog')" data-cat="blog">Blog</a>
+            </div>
+        </nav>
     </header>
 
-    <!-- Home Section -->
+    <!-- HOME SECTION -->
     <div id="homeSection" class="page-section active">
-        <div id="heroSlider">
-            <div class="hero-slide active">
-                <img src="https://res.cloudinary.com/dzosy1sic/image/upload/v1790036506/7B51F1B3-0199-4B68-9E24-E00A818C1CFB_v6vuwr.png" alt="Slide 1">
-                <div class="hero-overlay">
-                    <h1>BLACK FRIDAY ACTIVE.</h1>
-                    <p>Tracksuits, Jorts, and Essentials. 30% OFF Limited quantities.</p>
-                    <a onclick="showSection('shop')" class="hero-btn" style="cursor:pointer;">Shop Sale</a>
+        <section class="hero" id="heroSlider">
+            <div class="hero-slides" id="heroSlides">
+                <div class="hero-slide active">
+                    <img src="https://res.cloudinary.com/dzosy1sic/image/upload/v1790036460/85298093-73C5-4DCA-A9E1-8964E042C8C4_xcmhm5.png" alt="yrnFAMILY Slide 1">
+                    <div class="hero-overlay">
+                        <h1>CHOOSE YOUR CLAN.</h1>
+                        <p>City Boy. XA!NTS. Family Member. Define your identity.</p>
+                        <a onclick="showSection('membership')" class="hero-btn" style="cursor:pointer;">Join Now</a>
+                    </div>
+                </div>
+                <div class="hero-slide">
+                    <img src="https://res.cloudinary.com/dzosy1sic/image/upload/v1790036506/7B51F1B3-0199-4B68-9E24-E00A818C1CFB_v6vuwr.png" alt="yrnFAMILY Slide 2">
+                    <div class="hero-overlay">
+                        <h1>BLACK FRIDAY ACTIVE.</h1>
+                        <p>Tracksuits, Jorts, and Essentials. 30% OFF Limited quantities.</p>
+                        <a onclick="showSection('shop')" class="hero-btn" style="cursor:pointer;">Shop Sale</a>
+                    </div>
                 </div>
             </div>
             <div class="hero-dots" id="heroDots"></div>
-        </div>
+        </section>
 
-        <div class="section-header">
-            <h1 id="sectionTitle">New Drops</h1>
-        </div>
-        <div id="productGrid"></div>
-    </div>
-
-    <!-- Shop Section -->
-    <div id="shopSection" class="page-section">
-        <div class="section-header">
-            <h1 id="shopTitle">All Products</h1>
-            <div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
-                <button onclick="renderProducts('all')" class="size-btn">All</button>
-                <button onclick="renderProducts('tracksuits')" class="size-btn">Tracksuits</button>
-                <button onclick="renderProducts('shirts')" class="size-btn">Shirts</button>
-                <button onclick="renderProducts('bottoms')" class="size-btn">Bottoms</button>
+        <section class="section" id="products">
+            <div class="section-header">
+                <h2 class="section-title" id="sectionTitle">New Drops</h2>
             </div>
-        </div>
-        <div id="shopGrid"></div>
+            <div class="product-grid" id="productGrid"></div>
+            <div style="text-align: center; margin-top: 40px;">
+                <button onclick="showSection('shop')" class="hero-btn" style="background: var(--text); color: var(--bg); cursor: pointer;">VIEW ALL PRODUCTS</button>
+            </div>
+        </section>
     </div>
 
-    <!-- Membership Section -->
+    <!-- MEMBERSHIP SECTION -->
     <div id="membershipSection" class="page-section">
-        <div class="section-header">
-            <h1>Choose Your Clan</h1>
-            <p style="color: var(--text-secondary); font-size: 10px; margin-top: 10px;">Join a squad for early access to drops and exclusive events.</p>
-        </div>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; padding: 0 24px; max-width: 1400px; margin: 0 auto;">
-            <div class="product-card" style="padding: 40px; text-align: center;">
-                <h3 style="margin-bottom: 16px;">THE XA!NTS</h3>
-                <p style="font-size: 9px; color: var(--text-secondary); margin-bottom: 24px;">Rebellion. Chaos. Raw energy.</p>
-                <button class="hero-btn" onclick="openMemberModal('XA!NTS')">Join Clan</button>
+        <section class="section">
+            <div class="section-header" style="justify-content: center; text-align: center; flex-direction: column;">
+                <h2 class="section-title" style="font-size: 24px; margin-bottom: 10px;">JOIN THE MOVEMENT</h2>
+                <p style="color: var(--text-secondary); max-width: 600px; margin-bottom: 40px; text-align: center;">
+                    Becoming a member isn't just about buying clothes. It's about choosing your tribe. 
+                    Select your clan below to register for exclusive drops, community events, and secret access.
+                </p>
             </div>
-            <div class="product-card" style="padding: 40px; text-align: center;">
-                <h3 style="margin-bottom: 16px;">CITY BOIZ</h3>
-                <p style="font-size: 9px; color: var(--text-secondary); margin-bottom: 24px;">Effortless cool. Urban exploration.</p>
-                <button class="hero-btn" onclick="openMemberModal('CITY BOIZ')">Join Clan</button>
+
+            <div class="clan-grid">
+                <div class="clan-card">
+                    <div>
+                        <h3>CITY BOY</h3>
+                        <p>The urban explorer. You value minimalism, high-end comfort, and functionality. Your style is clean, sharp, and ready for the concrete jungle. You don't shout; you speak through quality.</p>
+                    </div>
+                    <a onclick="openMemberModal('City Boy')" class="clan-btn">Enlist</a>
+                </div>
+                <div class="clan-card">
+                    <div>
+                        <h3>XA!NTS</h3>
+                        <p>The rebel. You thrive in chaos and break rules. Bold graphics, oversized fits, and unapologetic energy define your look. You aren't here to fit in; you're here to disrupt the status quo.</p>
+                    </div>
+                    <a onclick="openMemberModal('XA!NTS')" class="clan-btn">Enlist</a>
+                </div>
+                <div class="clan-card">
+                    <div>
+                        <h3>FAMILY MEMBER (MACHOS)</h3>
+                        <p>The core. Loyalty is everything. You get access to the deepest vaults, family-only pricing, and the legacy of the brand. You understand that yrnFAMILY isn't just a label; it's a lifestyle.</p>
+                    </div>
+                    <a onclick="openMemberModal('Family Member')" class="clan-btn">Enlist</a>
+                </div>
             </div>
-        </div>
+        </section>
     </div>
 
-    <!-- Blog Section -->
+    <!-- SHOP SECTION -->
+    <div id="shopSection" class="page-section">
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title" id="shopTitle">All Products</h2>
+            </div>
+            <div class="product-grid" id="shopGrid"></div>
+        </section>
+    </div>
+
+    <!-- BLOG SECTION -->
     <div id="blogSection" class="page-section">
-        <div class="section-header">
-            <h1>Journal</h1>
-        </div>
-        <div style="padding: 0 24px; max-width: 1400px; margin: 0 auto; display: grid; gap: 40px;">
-            <!-- Blog posts injected via JS or static -->
-            <div class="product-card" style="padding: 24px;" onclick="openBlogModal(0)">
-                <span style="font-size: 8px; color: var(--bf-red);">NOV 10, 2026</span>
-                <h3 style="margin: 10px 0; font-size: 12px;">DEFINING THE CITY BOY AESTHETIC</h3>
-                <p style="font-size: 9px; color: var(--text-secondary);">The City Boy aesthetic isn't just about wearing expensive clothes; it's about an attitude...</p>
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">The Vault Blog</h2>
             </div>
-            <div class="product-card" style="padding: 24px;" onclick="openBlogModal(1)">
-                <span style="font-size: 8px; color: var(--bf-red);">NOV 05, 2026</span>
-                <h3 style="margin: 10px 0; font-size: 12px;">XA!NTS: THE REBELLION BEGINS</h3>
-                <p style="font-size: 9px; color: var(--text-secondary);">Chaos is a ladder. The XA!NTS collection was born out of a desire to break every rule...</p>
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <img src="https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?w=600&q=80" alt="Blog 1" class="blog-img">
+                    <div class="blog-content">
+                        <span class="blog-date">NOV 10, 2026</span>
+                        <h3 class="blog-title">DEFINING THE CITY BOY AESTHETIC</h3>
+                        <p class="blog-excerpt">How minimalism meets streetwear in our latest collection. A deep dive into the fabrics and cuts that define the urban explorer.</p>
+                        <span class="read-more" onclick="openBlogModal(0)">READ MORE</span>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?w=600&q=80" alt="Blog 2" class="blog-img">
+                    <div class="blog-content">
+                        <span class="blog-date">NOV 05, 2026</span>
+                        <h3 class="blog-title">XA!NTS: THE REBELLION BEGINS</h3>
+                        <p class="blog-excerpt">Why we decided to launch the most chaotic drop of the year. Behind the scenes of the photoshoot that broke the internet.</p>
+                        <span class="read-more" onclick="openBlogModal(1)">READ MORE</span>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&q=80" alt="Blog 3" class="blog-img">
+                    <div class="blog-content">
+                        <span class="blog-date">OCT 28, 2026</span>
+                        <h3 class="blog-title">HOW TO STYLE YOUR JORTS</h3>
+                        <p class="blog-excerpt">Jorts aren't just for summer. Here are 5 ways to wear our new denim shorts into the winter season while staying fresh.</p>
+                        <span class="read-more" onclick="openBlogModal(2)">READ MORE</span>
+                    </div>
+                </div>
             </div>
-        </div>
+        </section>
     </div>
 
-    <!-- Cart Drawer -->
-    <div id="cartOverlay" onclick="toggleCart()"></div>
-    <div id="cartDrawer">
+    <section class="newsletter" id="newsletter">
+        <h2>JOIN THE MOVEMENT</h2>
+        <p>Get early access to drops, exclusive content, and behind-the-scenes updates.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed!');">
+            <input type="email" placeholder="Enter your email" required>
+            <button type="submit">Subscribe</button>
+        </form>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <a onclick="showSection('shop')">All Products</a>
+                <a onclick="filterProducts('tracksuits')">Tracksuits</a>
+                <a onclick="filterProducts('shirts')">Shirts</a>
+                <a onclick="filterProducts('bottoms')">Bottoms</a>
+                <a onclick="filterProducts('accessories')">Accessories</a>
+            </div>
+            <div class="footer-col">
+                <h4>Community</h4>
+                <a onclick="showSection('membership')">Join a Clan</a>
+                <a onclick="showSection('blog')">Read the Blog</a>
+                <a href="mailto:shop.yrnfamily@gmail.com">Contact Us</a>
+            </div>
+            <div class="footer-col">
+                <h4>Help</h4>
+                <a onclick="openTrackOrder()">Track Order</a>
+                <a onclick="openSizeGuide()">Size Guide</a>
+                <a onclick="alert('Shipping info coming soon')">Shipping & Returns</a>
+            </div>
+            <div class="footer-col">
+                <h4>Follow</h4>
+                <a href="https://instagram.com" target="_blank">Instagram</a>
+                <a href="https://tiktok.com" target="_blank">TikTok</a>
+                <a href="https://twitter.com" target="_blank">X / Twitter</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 yrnFAMILY . XA!NTLY MACHOSIZING.</span>
+            <div class="payment-icons">
+                <svg viewBox="0 0 38 24"><rect width="38" height="24" rx="4" fill="#1A1F71"/><text x="19" y="16" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family="sans-serif">VISA</text></svg>
+                <svg viewBox="0 0 38 24"><rect width="38" height="24" rx="4" fill="#EB001B"/><text x="19" y="16" text-anchor="middle" fill="#fff" font-size="8" font-weight="700" font-family="sans-serif">MC</text></svg>
+                <svg viewBox="0 0 38 24"><rect width="38" height="24" rx="4" fill="#000"/><text x="19" y="16" text-anchor="middle" fill="#fff" font-size="8" font-weight="700" font-family="sans-serif">AMEX</text></svg>
+                <svg viewBox="0 0 38 24"><rect width="38" height="24" rx="4" fill="#0070BA"/><text x="19" y="16" text-anchor="middle" fill="#fff" font-size="8" font-weight="700" font-family="sans-serif">PP</text></svg>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CART DRAWER -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart(event)"></div>
+    <div class="cart-drawer" id="cartDrawer">
         <div class="cart-header">
-            <h2 id="cartTitle">Your Cart (0)</h2>
-            <button class="close-cart" onclick="toggleCart()">&times;</button>
+            <h3 id="cartTitle">Your Cart (0)</h3>
+            <button class="cart-close" onclick="toggleCart(event)">&times;</button>
         </div>
-        <div id="cartItems">
-            <div class="cart-empty">
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty" id="cartEmpty">
                 <p>Your cart is currently empty.</p>
-                <a onclick="toggleCart(); showSection('shop');" style="color: var(--bf-red); cursor: pointer; text-decoration: underline; font-size: 9px;">Continue Shopping</a>
+                <a onclick="toggleCart(event); showSection('shop');">Continue Shopping</a>
             </div>
         </div>
-        <div id="cartFooter" style="display: none;">
-            <div class="cart-footer">
-                <div class="cart-total-row">
-                    <span>Subtotal</span>
-                    <span id="cartSubtotal">$0.00</span>
-                </div>
-                <div class="cart-total-row">
-                    <span>Dispatch Fee</span>
-                    <span id="cartDispatch">$0.00</span>
-                </div>
-                <div class="cart-total-row" style="font-weight: bold; font-size: 12px; margin-top: 10px;">
-                    <span>Total</span>
-                    <span id="cartTotal">$0.00</span>
-                </div>
-                <button class="checkout-btn" onclick="checkout()">Checkout</button>
+        <div class="cart-footer" id="cartFooter" style="display:none;">
+            <div class="cart-total-row">
+                <span class="cart-total-label">Subtotal</span>
+                <span class="cart-total-amount" id="cartSubtotal">$0.00</span>
             </div>
+            <div class="cart-total-row">
+                <span class="cart-total-label">Dispatch Fee</span>
+                <span class="cart-total-amount" id="cartDispatch">$0.00</span>
+            </div>
+            <div class="cart-total-row" style="border-top:1px solid var(--border); padding-top:12px; margin-top:8px;">
+                <span class="cart-total-label" style="font-size:12px;">Total</span>
+                <span class="cart-total-amount" id="cartTotal" style="font-size:14px;">$0.00</span>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn" onclick="checkout()">Checkout</button>
         </div>
     </div>
 
-    <!-- Quick View Modal -->
-    <div id="modalOverlay" class="modal-overlay" onclick="closeQuickView(event)">
-        <div class="qv-modal" onclick="event.stopPropagation()">
-            <button class="close-cart" style="position: absolute; top: 16px; right: 16px; z-index: 10;" onclick="closeQuickView()">&times;</button>
-            <div class="qv-images">
-                <img id="qvImg" src="" alt="Product">
-            </div>
+    <!-- QUICK VIEW MODAL -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeQuickView(event)">
+        <div class="quick-view-modal" onclick="event.stopPropagation()">
+            <button class="qv-close" onclick="closeQuickView()">&times;</button>
+            <div class="qv-images"><img id="qvImg" src="" alt=""></div>
             <div class="qv-info">
                 <h2 id="qvTitle">Product Name</h2>
-                <div id="qvPrice" class="qv-price">$0.00</div>
-                
-                <div id="colorsContainer" style="margin-bottom: 20px;">
-                    <label style="font-size: 9px; text-transform: uppercase; display: block; margin-bottom: 8px;">Color</label>
-                    <div id="colorGrid" class="color-grid"></div>
+                <div class="qv-price" id="qvPrice">$0.00</div>
+                <div class="qv-sizes" id="colorsContainer" style="display: none;">
+                    <label>Color</label>
+                    <div class="color-grid" id="colorGrid"></div>
                 </div>
-
-                <div style="margin-bottom: 30px;">
-                    <label style="font-size: 9px; text-transform: uppercase; display: block; margin-bottom: 8px;">Size</label>
-                    <div id="sizeGrid" class="size-grid"></div>
+                <div class="qv-sizes">
+                    <label>Size</label>
+                    <div class="size-grid" id="sizeGrid"></div>
                 </div>
-
-                <button id="qvAddBtn" class="checkout-btn" onclick="addToCartFromQV()">Add to Cart</button>
+                <button class="qv-add-btn" id="qvAddBtn" onclick="addToCartFromQV()">Add to Cart</button>
             </div>
         </div>
     </div>
 
-    <!-- Membership Modal -->
-    <div id="memberOverlay" class="modal-overlay" onclick="closeInfoModal('memberOverlay')">
-        <div class="qv-modal" style="max-width: 500px; display: block; padding: 40px;" onclick="event.stopPropagation()">
-            <button class="close-cart" style="position: absolute; top: 16px; right: 16px;" onclick="closeInfoModal('memberOverlay')">&times;</button>
-            <h2 id="memberClanTitle" style="margin-bottom: 24px;">Join Clan</h2>
-            <div class="form-group" style="margin-bottom: 16px;">
-                <label style="font-size: 9px; display: block; margin-bottom: 8px;">Name</label>
-                <input type="text" id="memName" class="size-btn" style="width: 100%; text-align: left;">
+    <!-- MEMBER REGISTRATION MODAL -->
+    <div class="info-overlay" id="memberOverlay" onclick="closeInfoModal('memberOverlay')">
+        <div class="info-modal" onclick="event.stopPropagation()">
+            <button class="info-close" onclick="closeInfoModal('memberOverlay')">&times;</button>
+            <h2 id="memberClanTitle">Join Clan</h2>
+            <p>Enter your details to officially enlist. You will receive a confirmation email with your clan badge.</p>
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="memName" required>
             </div>
-            <div class="form-group" style="margin-bottom: 16px;">
-                <label style="font-size: 9px; display: block; margin-bottom: 8px;">Email</label>
-                <input type="email" id="memEmail" class="size-btn" style="width: 100%; text-align: left;">
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="memEmail" required>
             </div>
-            <button class="checkout-btn" onclick="submitMembership()">Submit Application</button>
+            <div class="form-group">
+                <label>Preferred Clan Size</label>
+                <select id="memSize" style="width: 100%; padding: 14px; font-family: inherit; background: var(--bg); color: var(--text); border: 1px solid var(--border);">
+                    <option value="Small Squad">Small Squad (1-5 people)</option>
+                    <option value="Crew">Crew (6-15 people)</option>
+                    <option value="Army">Army (15+ people)</option>
+                </select>
+            </div>
+            <button class="submit-btn" onclick="submitMembership()">Submit Application</button>
         </div>
     </div>
 
-    <!-- Blog Modal -->
-    <div id="blogOverlay" class="modal-overlay" onclick="closeInfoModal('blogOverlay')">
-        <div class="qv-modal" style="max-width: 700px; display: block; padding: 40px;" onclick="event.stopPropagation()">
-            <button class="close-cart" style="position: absolute; top: 16px; right: 16px;" onclick="closeInfoModal('blogOverlay')">&times;</button>
-            <h2 id="blogModalTitle" style="margin-bottom: 10px;"></h2>
-            <span id="blogModalDate" style="font-size: 9px; color: var(--bf-red); display: block; margin-bottom: 24px;"></span>
-            <div id="blogModalContent" style="font-size: 10px; line-height: 1.6; color: var(--text-secondary);"></div>
+    <!-- BLOG POST MODAL -->
+    <div class="info-overlay" id="blogOverlay" onclick="closeInfoModal('blogOverlay')">
+        <div class="info-modal" onclick="event.stopPropagation()">
+            <button class="info-close" onclick="closeInfoModal('blogOverlay')">&times;</button>
+            <h2 id="blogModalTitle">Blog Title</h2>
+            <span id="blogModalDate" style="font-size: 8px; color: var(--text-secondary); display: block; margin-bottom: 20px;"></span>
+            <div id="blogModalContent" class="blog-full-content"></div>
         </div>
     </div>
 
-    <script>
+    <!-- TRACK ORDER MODAL -->
+    <div class="info-overlay" id="trackOverlay" onclick="closeInfoModal('trackOverlay')">
+        <div class="info-modal" onclick="event.stopPropagation()">
+            <button class="info-close" onclick="closeInfoModal('trackOverlay')">&times;</button>
+            <h2>Track Your Order</h2>
+            <p>Enter your order number below to track your shipment in real-time.</p>
+            <div class="form-group"><label>Order Number</label><input type="text" id="trackOrderInput" placeholder="e.g. YRN-2026-001234"></div>
+            <button class="submit-btn" onclick="trackOrder()">Track Order</button>
+            <div id="trackResult"></div>
+        </div>
+    </div>
+
+    <!-- SIZE GUIDE MODAL -->
+    <div class="info-overlay" id="sizeOverlay" onclick="closeInfoModal('sizeOverlay')">
+        <div class="info-modal" onclick="event.stopPropagation()">
+            <button class="info-close" onclick="closeInfoModal('sizeOverlay')">&times;</button>
+            <h2>Size Guide</h2>
+            <p>All measurements are in centimeters. For the best fit, measure a similar garment you already own and compare.</p>
+            <table class="size-table">
+                <thead><tr><th>Size</th><th>Chest</th><th>Length</th><th>Waist</th></tr></thead>
+                <tbody>
+                    <tr><td>XS</td><td>96</td><td>66</td><td>76</td></tr>
+                    <tr><td>S</td><td>102</td><td>69</td><td>81</td></tr>
+                    <tr><td>M</td><td>108</td><td>72</td><td>86</td></tr>
+                    <tr><td>L</td><td>114</td><td>75</td><td>91</td></tr>
+                    <tr><td>XL</td><td>120</td><td>78</td><td>96</td></tr>
+                    <tr><td>XXL</td><td>126</td><td>81</td><td>101</td></tr>
+                </tbody>
+            </table>
+            <p style="margin-top:20px;"><strong>How to measure:</strong></p>
+            <ul>
+                <li><strong>Clothing:</strong> Measure across the fullest part of your chest, from the highest point of the shoulder to the hem, and around your natural waistline.</li>
+                <li><strong>Belts:</strong> Measured in CM from the buckle end to the middle hole. Choose the size closest to your waist measurement.</li>
+            </ul>
+        </div>
+    </div>
+
+        <script>
         let isLuxuryMode = false;
         function toggleLuxuryMode() {
             const body = document.body;
@@ -498,8 +741,8 @@
         }
 
         function toggleMobileMenu() {
-            // Simple alert for now as mobile menu structure wasn't fully defined in original snippet
-            alert("Mobile menu toggled");
+            document.getElementById('mobileMenuOverlay').classList.toggle('open');
+            document.getElementById('mobileMenuPanel').classList.toggle('open');
         }
 
         // ===== NAVIGATION LOGIC =====
@@ -572,7 +815,13 @@
         }
 
         function updateCurrencyUI() {
-            // Simplified for this demo
+            currencies.forEach(c => {
+                const el = document.getElementById('curr-' + c);
+                if (el) {
+                    if (c === currentCurrency) el.classList.add('active');
+                    else el.classList.remove('active');
+                }
+            });
         }
 
         function cycleCurrency() {
@@ -603,6 +852,7 @@
             updateCart();
         }
 
+        // REMOVED SIZE PRICING MODIFIER
         function getAdjustedPrice(basePrice, size) {
             return basePrice;
         }
@@ -614,7 +864,9 @@
             'purple': '#800080', 'yellow': '#facc15', 'army': '#4b5320'
         };
 
+        // FULL PRODUCT LIST INCLUDING NEW DROPS AND LEGACY ITEMS
         const products = [
+            // NEW DROPS: TRACKSUIT (2 Colors)
             { 
                 name: "VELOCITY TRACKSUIT", 
                 price: 28, 
@@ -629,6 +881,7 @@
                     { color: 'white', img: 'https://res.cloudinary.com/dzosy1sic/image/upload/v1796164767/D75760A7-5175-4C19-B194-128242B2D361_uxusqr.png' }
                 ]
             },
+            // NEW DROPS: UNDERWEARS
             { 
                 name: "BOXERS FROM THE HOUSE (CHECKERED-BAND)", 
                 price: 9.8, 
@@ -647,6 +900,7 @@
                     { color: 'army', img: 'https://res.cloudinary.com/dzosy1sic/image/upload/v1795669732/074E3623-58E5-4054-BCB8-12E6FFF40574_uxsoxq.png' }
                 ]
             },
+            // NEW DROPS: BUTTON UP SHIRT
             { 
                 name: "CITYBOIZ OVERSHIRT", 
                 price: 18, 
@@ -657,16 +911,18 @@
                 soldOut: false, 
                 availableSizes: ['M', 'L', 'XL']
             },
+            // NEW DROPS: BANDOS - FIXED PRICE LOGIC
             { 
                 name: "BANDOS", 
-                ngnPrice: 2500,
-                discountPercent: 30,
+                ngnPrice: 2500, // FIXED PRICE: always ₦2,500 regardless of selected currency
+                discountPercent: 30, // Applying BF discount to the fixed price as well
                 img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1796164768/C69D63E2-8E06-48D6-99B7-43DD3E9DB1F2_cssvus.png", 
                 secondImg: "https://res.cloudinary.com/dzosy1sic/image/upload/v1796164767/55706EF4-64E5-437B-A0C6-4E4810BF83E8_robzzi.png",
                 category: "accessories", 
                 soldOut: false, 
                 availableSizes: ['22x22cm']
             },
+            // NEW DROPS: JORT
             { 
                 name: "WASHED-DENIM JORT", 
                 price: 16, 
@@ -677,6 +933,7 @@
                 soldOut: false, 
                 availableSizes: ['S', 'M', 'L', 'XL']
             },
+            // NEW DROPS: CAPS
             { 
                 name: "CANC BASEBALL JORT", 
                 price: 13, 
@@ -686,6 +943,8 @@
                 soldOut: false, 
                 availableSizes: ['One Size']
             },
+            
+            // LEGACY ITEMS
             { name: "AURA EDITION STRAP", price: 22, discountPercent: 30, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789960334/84D745C2-9878-43B5-8D30-E37F554FB7D1_ztupxu.jpg", category: "belts", soldOut: false, availableSizes: ['90cm', '100cm', '110cm'], hasSimpleColors: true },
             { name: "SWAGUU LADIES MINI-GOWN W-MAROONED", price: 17.5, discountPercent: 30, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789966932/DB9F7881-2869-47DE-A842-4F4F97216DB9_dgdwv6.png", category: "shirts", soldOut: false, availableSizes: ['XS', 'S', 'M', 'L'] },
             { name: "BLACK SWAGUU CRABBED TEE", price: 18, discountPercent: 30, img: "https://res.cloudinary.com/dzosy1sic/image/upload/v1789966784/FA8DC86D-AB25-45D3-BD3B-9E3879BB8374_abuuna.png", category: "shirts", soldOut: false, availableSizes: ['S', 'M', 'L', 'XL', 'XXL'] },
@@ -743,6 +1002,7 @@
                     imgHtml = `<img src="${p.img}" alt="${p.name}" style="position:static;opacity:1;width:100%;height:100%;object-fit:cover;">`;
                 }
 
+                // PRICING LOGIC
                 const discount = p.discountPercent || 0;
                 const baseUSD = getProductBaseUSD(p);
                 const bfPrice = baseUSD * (1 - discount / 100);
@@ -776,6 +1036,11 @@
                     </div>
                 `;
             }).join('');
+        }
+
+        function filterProducts(category) {
+            showSection('shop');
+            renderProducts(category);
         }
 
         function toggleCart(e) {
@@ -843,6 +1108,7 @@
             document.getElementById('qvImg').src = p.img;
             currentQVImg = p.img;
 
+            // Setup color swatches
             const colorsContainer = document.getElementById('colorsContainer');
             const colorGrid = document.getElementById('colorGrid');
             colorGrid.innerHTML = '';
@@ -892,6 +1158,7 @@
                 colorsContainer.style.display = 'none';
             }
 
+            // Setup sizes
             const sizeGrid = document.getElementById('sizeGrid');
             sizeGrid.innerHTML = '';
             const isBelt = p.category === 'belts';
@@ -912,6 +1179,7 @@
             
             currentQVSize = available.includes(isBelt ? '100cm' : 'M') ? (isBelt ? '100cm' : 'M') : available[0];
             
+            // CALCULATE BF PRICE FOR QV
             const discount = p.discountPercent || 0;
             const baseUSD = getProductBaseUSD(p);
             const bfPrice = baseUSD * (1 - discount / 100);
@@ -947,6 +1215,7 @@
             btn.classList.add('active');
             currentQVSize = btn.textContent;
             
+            // CALCULATE BF PRICE FOR QV
             const discount = currentQVProduct.discountPercent || 0;
             const baseUSD = getProductBaseUSD(currentQVProduct);
             const bfPrice = baseUSD * (1 - discount / 100);
@@ -972,6 +1241,7 @@
         function addToCartFromQV() {
             if (!currentQVProduct || currentQVProduct.soldOut) return;
             
+            // CALCULATE BF PRICE FOR CART
             const discount = currentQVProduct.discountPercent || 0;
             const baseUSD = getProductBaseUSD(currentQVProduct);
             const bfPrice = baseUSD * (1 - discount / 100);
@@ -996,6 +1266,7 @@
             toggleCart();
         }
 
+        // ===== MEMBERSHIP LOGIC =====
         function openMemberModal(clanName) {
             document.getElementById('memberClanTitle').textContent = `Join ${clanName}`;
             document.getElementById('memberOverlay').classList.add('open');
@@ -1005,24 +1276,31 @@
         function submitMembership() {
             const name = document.getElementById('memName').value;
             const email = document.getElementById('memEmail').value;
+            const size = document.getElementById('memSize').value;
             if(name && email) {
-                alert(`Application for ${name} received!`);
+                alert(`Application for ${name} received!\nClan: ${document.getElementById('memberClanTitle').textContent}\nSquad Size: ${size}\n\nCheck your email at ${email} for your clan badge.`);
                 closeInfoModal('memberOverlay');
             } else {
                 alert('Please fill in all fields.');
             }
         }
 
+        // ===== BLOG LOGIC =====
         const blogPosts = [
             {
                 title: "DEFINING THE CITY BOY AESTHETIC",
                 date: "NOV 10, 2026",
-                content: "<p>The City Boy aesthetic isn't just about wearing expensive clothes; it's about an attitude of effortless cool.</p>"
+                content: "<p>The City Boy aesthetic isn't just about wearing expensive clothes; it's about an attitude of effortless cool. It's the intersection of high-fashion tailoring and streetwear comfort.</p><p>In this latest drop, we've focused on fabrics that breathe but hold their shape. The oversized silhouettes are intentional, designed to give you room to move through the urban landscape without restriction.</p><p>Key pieces include the Velocity Tracksuit in muted tones and the Core Long Sleeve in premium cotton blends. These aren't just clothes; they're armor for the modern explorer.</p>"
             },
             {
                 title: "XA!NTS: THE REBELLION BEGINS",
                 date: "NOV 05, 2026",
-                content: "<p>Chaos is a ladder. The XA!NTS collection was born out of a desire to break every rule in the fashion handbook.</p>"
+                content: "<p>Chaos is a ladder. The XA!NTS collection was born out of a desire to break every rule in the fashion handbook. We took classic silhouettes and distorted them, added bold graphics that demand attention, and used materials that feel raw and unpolished.</p><p>This isn't for everyone. It's for those who walk into a room and change the temperature. The Overshirt features distressed detailing and asymmetric cuts that challenge traditional design norms.</p><p>Join the rebellion. Wear the chaos.</p>"
+            },
+            {
+                title: "HOW TO STYLE YOUR JORTS",
+                date: "OCT 28, 2026",
+                content: "<p>Think jorts are only for summer? Think again. The key to winter jort styling is layering and texture.</p><p><strong>1. The Boot Combo:</strong> Pair our Denim Jorts with chunky leather boots and thick wool socks. It adds grit and keeps you warm.</p><p><strong>2. The Oversized Hoodie:</strong> Balance the short length of the jorts with an extra-long hoodie or sweatshirt. It creates a silhouette that is both relaxed and intentional.</p><p><strong>3. The Tights Layer:</strong> For the brave, wear black compression tights underneath. It adds a tech-wear vibe that fits perfectly with the yrnFAMILY aesthetic.</p>"
             }
         ];
 
@@ -1035,14 +1313,132 @@
             document.body.style.overflow = 'hidden';
         }
 
-        function closeInfoModal(id) { 
-            document.getElementById(id).classList.remove('open'); 
-            document.body.style.overflow = ''; 
+        function openTrackOrder() { document.getElementById('trackOverlay').classList.add('open'); document.body.style.overflow = 'hidden'; }
+        function openSizeGuide() { document.getElementById('sizeOverlay').classList.add('open'); document.body.style.overflow = 'hidden'; }
+        function closeInfoModal(id) { document.getElementById(id).classList.remove('open'); document.body.style.overflow = ''; }
+
+        function trackOrder() {
+            const input = document.getElementById('trackOrderInput').value.trim();
+            const resultDiv = document.getElementById('trackResult');
+            if (!input) { resultDiv.innerHTML = '<p style="color:#ff4444;margin-top:16px;">Please enter an order number.</p>'; return; }
+            resultDiv.innerHTML = `
+                <div class="track-result"><h4>Order #${input}</h4><p>Carrier: DHL Express</p><p>Estimated Delivery: September 23, 2026</p></div>
+                <div class="track-timeline">
+                    <div class="track-step completed"><span>Order Placed</span><small>Sep 18, 2026</small></div>
+                    <div class="track-step completed"><span>Processing</span><small>Sep 19, 2026</small></div>
+                    <div class="track-step completed"><span>Shipped</span><small>Sep 20, 2026</small></div>
+                    <div class="track-step"><span>In Transit</span><small>Sep 21, 2026</small></div>
+                    <div class="track-step"><span>Delivered</span><small>Estimated Sep 23, 2026</small></div>
+                </div>
+            `;
         }
 
+        // ===== CHECKOUT MODAL =====
         function checkout() {
             if (cart.length === 0) return;
-            alert("Checkout functionality would open here. Total: " + document.getElementById('cartTotal').textContent);
+            const overlay = document.createElement('div');
+            overlay.id = 'checkoutFallbackOverlay';
+            overlay.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.85);z-index:5000;display:flex;align-items:center;justify-content:center;padding:20px;';
+            const isDark = document.body.hasAttribute('data-theme');
+            const bg = isDark ? '#0a0a0a' : '#fff';
+            const text = isDark ? '#ffd700' : '#000';
+            const border = isDark ? '#333' : '#e5e5e5';
+            const cardBg = isDark ? '#111' : '#f8f8f8';
+
+            overlay.innerHTML = `
+                <div style="background:${bg};max-width:500px;width:100%;padding:40px;position:relative;border:1px solid ${border};max-height:90vh;overflow-y:auto;" onclick="event.stopPropagation()">
+                    <button onclick="document.getElementById('checkoutFallbackOverlay').remove();document.body.style.overflow='';" style="position:absolute;top:16px;right:16px;background:none;border:none;font-size:24px;cursor:pointer;color:${text};font-family:inherit;">&times;</button>
+                    <div id="checkoutStep1">
+                        <h2 style="font-size:14px;margin-bottom:20px;text-transform:uppercase;color:${text};">Shipping Details</h2>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+                            <div><label class="checkout-label">First Name</label><input type="text" id="chkFirstName" class="checkout-input" required></div>
+                            <div><label class="checkout-label">Last Name</label><input type="text" id="chkLastName" class="checkout-input" required></div>
+                        </div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+                            <div><label class="checkout-label">Country</label><input type="text" id="chkCountry" class="checkout-input" required></div>
+                            <div><label class="checkout-label">State</label><input type="text" id="chkState" class="checkout-input" required></div>
+                        </div>
+                        <div style="margin-bottom:12px;"><label class="checkout-label">Street Address</label><input type="text" id="chkAddress" class="checkout-input" required></div>
+                        <div style="margin-bottom:12px;"><label class="checkout-label">Post Code</label><input type="text" id="chkPostCode" class="checkout-input" required></div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px;">
+                            <div><label class="checkout-label">Phone Number</label><input type="tel" id="chkPhone" class="checkout-input" required></div>
+                            <div><label class="checkout-label">Email Address</label><input type="email" id="chkEmail" class="checkout-input" required></div>
+                        </div>
+                        <button onclick="goToStep2()" style="display:block;width:100%;padding:18px;background:${text};color:${bg};border:none;font-size:10px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;font-family:inherit;cursor:pointer;">Continue to Order Summary</button>
+                    </div>
+                    <div id="checkoutStep2" style="display:none;">
+                        <button onclick="goToStep1()" style="display:flex;align-items:center;gap:8px;background:none;border:none;color:${text};font-family:inherit;font-size:9px;cursor:pointer;margin-bottom:20px;padding:0;"><span>&#8592;</span> Back to Edit Info</button>
+                        <h2 style="font-size:14px;margin-bottom:16px;text-transform:uppercase;color:${text};">Order Summary</h2>
+                        <div style="background:${cardBg};border:1px solid ${border};padding:16px;margin-bottom:16px;">
+                            <h3 style="font-size:10px;text-transform:uppercase;margin-bottom:8px;color:${text};">Shipping To:</h3>
+                            <p style="font-size:9px;color:#888;line-height:1.8;" id="summaryShippingInfo"></p>
+                        </div>
+                        <div style="background:${cardBg};border:1px solid ${border};padding:20px;margin-bottom:24px;">
+                            <h3 style="font-size:10px;text-transform:uppercase;margin-bottom:12px;color:${text};">Items</h3>
+                            <div style="font-size:9px;color:#888;line-height:1.8;" id="summaryItemsList"></div>
+                            <div style="border-top:1px solid ${border};margin-top:12px;padding-top:12px;display:flex;justify-content:space-between;font-weight:bold;color:${text};">
+                                <span>Total</span><span id="summaryTotal"></span>
+                            </div>
+                        </div>
+                        <button id="copyBtn" onclick="copyOrderDetails()" style="display:block;width:100%;padding:18px;background:#22c55e;color:#fff;text-align:center;border:none;font-size:10px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;font-family:inherit;cursor:pointer;margin-bottom:12px;">Copy Order Details</button>
+                        <a id="emailBtn" href="#" style="display:block;width:100%;padding:18px;background:${text};color:${bg};text-align:center;text-decoration:none;font-size:10px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;font-family:inherit;">Open Email App</a>
+                        <button onclick="document.getElementById('checkoutFallbackOverlay').remove();document.body.style.overflow='';" style="display:block;width:100%;padding:14px;background:transparent;border:1px solid ${border};color:${text};margin-top:12px;font-size:9px;font-family:inherit;cursor:pointer;text-transform:uppercase;">Cancel</button>
+                    </div>
+                </div>
+            `;
+            overlay.onclick = function(e) { if (e.target === overlay) { this.remove(); document.body.style.overflow = ''; } };
+            document.body.appendChild(overlay);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function goToStep2() {
+            const fields = ['chkFirstName', 'chkLastName', 'chkCountry', 'chkState', 'chkAddress', 'chkPostCode', 'chkPhone', 'chkEmail'];
+            for (let id of fields) {
+                if (!document.getElementById(id).value.trim()) { alert('Please fill in all shipping details.'); return; }
+            }
+            customerInfo = {
+                firstName: document.getElementById('chkFirstName').value.trim(),
+                lastName: document.getElementById('chkLastName').value.trim(),
+                country: document.getElementById('chkCountry').value.trim(),
+                state: document.getElementById('chkState').value.trim(),
+                address: document.getElementById('chkAddress').value.trim(),
+                postCode: document.getElementById('chkPostCode').value.trim(),
+                phone: document.getElementById('chkPhone').value.trim(),
+                email: document.getElementById('chkEmail').value.trim()
+            };
+            document.getElementById('summaryShippingInfo').innerHTML = `${customerInfo.firstName} ${customerInfo.lastName}<br>${customerInfo.address}<br>${customerInfo.state}, ${customerInfo.postCode}<br>${customerInfo.country}<br>Phone: ${customerInfo.phone}<br>Email: ${customerInfo.email}`;
+            
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const dispatchFee = 2.5;
+            const totalAmount = subtotal + dispatchFee;
+            const cartSummary = cart.map(item => `<div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span>${item.name} (x${item.qty})</span><span>${formatPrice(item.price * item.qty)}</span></div>`).join('');
+            document.getElementById('summaryItemsList').innerHTML = cartSummary + `<div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span>Dispatch Fee</span><span>${formatPrice(dispatchFee)}</span></div>`;
+            document.getElementById('summaryTotal').textContent = formatPrice(totalAmount);
+            
+            const emailBody = `Hello yrnFAMILY Team,\n\nI would like to place an order.\n\n${cartSummary}\nTotal: ${formatPrice(totalAmount)}\n\nShipping:\n${customerInfo.firstName} ${customerInfo.lastName}\n${customerInfo.address}\n${customerInfo.state}, ${customerInfo.postCode}\n${customerInfo.country}\nPhone: ${customerInfo.phone}\nEmail: ${customerInfo.email}`;
+            document.getElementById('emailBtn').href = `mailto:shop.yrnfamily@gmail.com?subject=${encodeURIComponent('Order Request - yrnFAMILY')}&body=${encodeURIComponent(emailBody)}`;
+            
+            document.getElementById('checkoutStep1').style.display = 'none';
+            document.getElementById('checkoutStep2').style.display = 'block';
+        }
+
+        function goToStep1() {
+            document.getElementById('checkoutStep2').style.display = 'none';
+            document.getElementById('checkoutStep1').style.display = 'block';
+        }
+
+        function copyOrderDetails() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const dispatchFee = 2.5;
+            const totalAmount = subtotal + dispatchFee;
+            const cartSummary = cart.map(item => `- ${item.name} (Size: ${item.size}) x${item.qty} = ${formatPrice(item.price * item.qty)}`).join('\n');
+            const textToCopy = `Hello yrnFAMILY Team,\n\nOrder Request:\n\n${cartSummary}\n\nTotal: ${formatPrice(totalAmount)}\n\nShipping Details:\nName: ${customerInfo.firstName} ${customerInfo.lastName}\nAddress: ${customerInfo.address}, ${customerInfo.state} ${customerInfo.postCode}, ${customerInfo.country}\nPhone: ${customerInfo.phone}\nEmail: ${customerInfo.email}`;
+            
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.textContent = 'COPIED!';
+                setTimeout(() => { btn.textContent = 'COPY ORDER DETAILS'; }, 2000);
+            });
         }
 
         // Slider Logic
@@ -1079,6 +1475,7 @@
         document.getElementById('heroSlider').addEventListener('mouseenter', () => clearInterval(slideInterval));
         document.getElementById('heroSlider').addEventListener('mouseleave', () => startAutoSlide());
 
+        // ===== AUTO SLIDE FOR PRODUCT CARDS =====
         function startProductAutoSlide() {
             setInterval(() => {
                 const tracks = document.querySelectorAll('.img-track');
@@ -1099,3 +1496,4 @@
     </script>
 </body>
 </html>
+ fix the priceof "bandos" its meant to be 2500ngn not 2500usd autoconvert!!!!!
